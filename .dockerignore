@@ -1,0 +1,12 @@
+.git
+node_modules
+dist
+data
+data-*
+.env*
+reports
+*.tgz
+*.zip
+PROMPT.md
+OPS.local.md
+.impeccable

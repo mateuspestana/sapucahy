@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+
+  e2e:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Empacotar CLI e skill
+        run: ops/package.sh
+      - name: Teste ponta a ponta (dados fictícios)
+        run: node e2e.mjs
+        env:
+          SHOTS: reports/screenshots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: reports/screenshots
+          retention-days: 14
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construir a imagem
+        run: docker build -t sapucahy:ci .
+      - name: Subir e checar saúde
+        run: |
+          mkdir -p "$RUNNER_TEMP/cfg" && openssl rand -hex 24 > "$RUNNER_TEMP/cfg/setup"
+          export ORIGIN=http://127.0.0.1:3110 SETUP_HOST_FILE="$RUNNER_TEMP/cfg/setup" RELEASE=ci
+          docker compose -p sapucahy-ci up -d --wait
+          curl -fsS http://127.0.0.1:3110/api/v1/health
+          curl -fsS http://127.0.0.1:3110/api/v1/session
+          docker compose -p sapucahy-ci down -v

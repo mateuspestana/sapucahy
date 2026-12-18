@@ -1,0 +1,26 @@
+# Dependências e builds
+node_modules
+node_modules.nosync
+dist/
+reports/
+*.tgz
+*.zip
+
+# Dados (nunca versionar bancos ou backups)
+data/
+data-*/
+*.sqlite*
+backups/
+
+# Segredos e configuração local
+.env
+.env.*
+!.env.example
+*.token
+
+# Notas pessoais e ferramentas locais
+PROMPT.md
+OPS.local.md
+.impeccable/
+.claude/
+.DS_Store

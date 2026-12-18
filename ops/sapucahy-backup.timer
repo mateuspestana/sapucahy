@@ -1,0 +1,7 @@
+[Unit]
+Description=Backup diário do Sapucahy
+[Timer]
+OnCalendar=*-*-* 03:15:00 America/Sao_Paulo
+Persistent=true
+[Install]
+WantedBy=timers.target

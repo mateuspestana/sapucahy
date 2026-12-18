@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sapucahy"
+  short_description: "Consulte projetos e proponha mudanças no planner."
+  default_prompt: "Use $sapucahy para retomar o projeto e indicar a próxima ação."

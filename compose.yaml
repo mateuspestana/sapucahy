@@ -1,0 +1,24 @@
+# Configure as variáveis em .env (veja .env.example). Nada aqui é específico de uma instalação.
+name: sapucahy
+services:
+  app:
+    image: sapucahy:${RELEASE:-current}
+    build: .
+    restart: unless-stopped
+    ports:
+      - "${BIND:-127.0.0.1}:${PORT:-3110}:3110"
+    environment:
+      ORIGIN: ${ORIGIN:?Defina ORIGIN no .env, por exemplo https://planner.exemplo.com}
+      OWNER_NAME: ${OWNER_NAME:-Proprietário}
+      PRIVATE_AREAS: ${PRIVATE_AREAS:-Saúde}
+      PLANNER_TZ: ${PLANNER_TZ:-America/Sao_Paulo}
+      SETUP_FILE: /run/secrets/setup
+    volumes:
+      - data:/data
+      - ${SETUP_HOST_FILE:-${HOME}/.config/sapucahy/setup}:/run/secrets/setup:ro
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    tmpfs: [/tmp]
+volumes:
+  data:

@@ -1,0 +1,8 @@
+CREATE TABLE feeds(
+ id TEXT PRIMARY KEY,
+ name TEXT NOT NULL,
+ hash TEXT UNIQUE,
+ spaces TEXT NOT NULL,
+ private INTEGER NOT NULL DEFAULT 0,
+ created TEXT NOT NULL
+);

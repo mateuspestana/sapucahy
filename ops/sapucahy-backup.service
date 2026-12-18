@@ -1,0 +1,6 @@
+[Unit]
+Description=Backup do Sapucahy
+[Service]
+Type=oneshot
+UMask=0077
+ExecStart=%h/sapucahy/ops/backup.sh
