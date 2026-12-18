@@ -17,7 +17,7 @@ if [[ -f "$home/compose.yaml" ]]; then
   docker image tag sapucahy:current sapucahy:previous
 fi
 rsync -a Dockerfile .dockerignore compose.yaml .env.example statuses.json package*.json *.tsx index.html style.css tsconfig.json vite.config.mjs LICENSE README.md \
-  public migrations skills server.mjs model.mjs recurrence.mjs store.mjs config.mjs ics.mjs capture.mjs csv.mjs ops "$home/"
+  public migrations skills server.mjs model.mjs recurrence.mjs store.mjs config.mjs ics.mjs capture.mjs csv.mjs i18n.ts locale.mjs messages.mjs ops "$home/"
 cd "$home"
 docker compose build
 docker compose up -d --wait
