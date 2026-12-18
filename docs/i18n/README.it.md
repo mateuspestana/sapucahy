@@ -20,9 +20,8 @@
   <a href="README.la.md">Latine</a>
 </p>
 
-> L'interfaccia, i messaggi della CLI e l'acquisizione in linguaggio naturale sono in portoghese brasiliano. L'API, lo schema OpenAPI e gli identificatori del codice non dipendono dalla lingua.
 
-![Oggi, tema chiaro](../screenshots/hoje-light-1366.png)
+![Oggi, tema chiaro](../screenshots/it/hoje-light-1366.png)
 
 ## Che cos'è
 
@@ -66,11 +65,11 @@ Dove vince Sapucahy: decidi tu dove stanno i dati e che cosa ogni agente può ve
 
 | | |
 |---|---|
-| ![Bacheca, tema scuro](../screenshots/quadro-dark-1366.png) | ![Grafo delle dipendenze](../screenshots/grafo-dark-1366.png) |
+| ![Bacheca, tema scuro](../screenshots/it/quadro-dark-1366.png) | ![Grafo delle dipendenze](../screenshots/it/grafo-dark-1366.png) |
 | **Bacheca** con trascinamento via mouse o touch; da tastiera, il chip di stato sposta la scheda | **Grafo** a livelli (da ciò che viene prima a ciò che viene dopo), con modalità impatto |
-| ![Scheda aperta](../screenshots/ficha-light-1366.png) | ![Revisione settimanale](../screenshots/revisao-light-1366.png) |
+| ![Scheda aperta](../screenshots/it/ficha-light-1366.png) | ![Revisione settimanale](../screenshots/it/revisao-light-1366.png) |
 | **Scheda** con checklist, note in Markdown, avanzamenti e cronologia | **Revisione settimanale** guidata in sette passi |
-| ![Acquisizione in linguaggio naturale](../screenshots/captura-light-1366.png) | <img src="../screenshots/hoje-dark-390.png" alt="Oggi su smartphone, tema scuro" width="260"> |
+| ![Acquisizione in linguaggio naturale](../screenshots/it/captura-light-1366.png) | <img src="../screenshots/it/hoje-dark-390.png" alt="Oggi su smartphone, tema scuro" width="260"> |
 | **Acquisizione** in linguaggio naturale, con chip eliminabili | **Smartphone**, tema scuro |
 
 **Organizzazione.** Gli Space (aree della vita) contengono progetti e sottoprogetti. I progetti contengono schede e raccolte. Una raccolta ha campi propri (testo, numero, selezione, data, URL, casella) e viste a tabella, bacheca e calendario. Le schede hanno stato, responsabile, scadenza, data di sollecito, prossima azione, checklist, note in Markdown e priorità del giorno.
@@ -78,10 +77,25 @@ Dove vince Sapucahy: decidi tu dove stanno i dati e che cosa ogni agente può ve
 **Acquisizione in linguaggio naturale**, senza IA, nel browser (tasto `C`) e nella CLI:
 
 ```
-Revisar contrato sexta #Atlas @Bruno ! +pedir minuta
+Rivedere contratto domani #Atlas @Bruno ! +chiamare Ana
 ```
 
-diventa la scheda "Revisar contrato" (rivedere il contratto), con scadenza venerdì prossimo, nel progetto Atlas, assegnata a Bruno, prioritaria oggi, con prossima azione "pedir minuta" (chiedere la bozza). Il parser capisce le date in portoghese: hoje, amanhã, depois de amanhã, giorni della settimana, "dia 20", 20/12, date ISO, "em 3 dias", "daqui a 2 semanas", "próxima semana" e "fim do mês". Prima del salvataggio ogni parte riconosciuta appare come chip che puoi scartare.
+diventa la scheda "Rivedere contratto", con scadenza domani, nel progetto Atlas, assegnata a Bruno, prioritaria oggi, con prossima azione "chiamare Ana". In italiano il parser capisce oggi, domani, dopodomani, i giorni della settimana ("venerdì", "venerdì prossimo"), "il 20", 20/12, date ISO, "tra 3 giorni", "fra 2 settimane", "la prossima settimana" ed "entro fine mese". Prima del salvataggio ogni parte riconosciuta appare come chip che puoi scartare.
+
+**Lingue.** L'interfaccia esiste in portoghese, inglese, spagnolo, francese, italiano, latino, russo e cinese. Il selettore sta in fondo alla barra laterale e nella schermata di accesso; anche la palette (`⌘K`) cambia lingua, e la scelta resta salvata nel browser. Date, plurali e giorni della settimana seguono la lingua, e l'acquisizione legge le date nella lingua scelta:
+
+| Lingua | Date che l'acquisizione capisce |
+|---|---|
+| Português | `amanhã`, `sexta`, `dia 20`, `em 3 dias`, `fim do mês` |
+| English | `tomorrow`, `next friday`, `in 3 days`, `on the 20th`, `12/20` |
+| Español | `mañana`, `pasado mañana`, `el viernes`, `en 3 días`, `el día 20` |
+| Français | `demain`, `après-demain`, `vendredi prochain`, `dans 3 jours`, `le 20` |
+| Italiano | `domani`, `dopodomani`, `venerdì`, `tra 3 giorni`, `entro fine mese` |
+| Latina | `cras`, `perendie`, `die Veneris`, `post 3 dies` |
+| Русский | `завтра`, `в пятницу`, `через 3 дня`, `20 числа` |
+| 中文 | `明天`, `周五`, `3天后`, `12月25日` |
+
+Cambiare lingua non tocca il database: stati, nomi delle schermate e dei blocchi restano salvati in portoghese e cambia solo come vengono mostrati. L'API, la CLI e la skill rispondono in portoghese. Nella CLI, `--lang it` (o `sapucahy config set lang it`) fa leggere all'acquisizione date in un'altra lingua.
 
 **Revisione settimanale.** Una schermata a passi: svuotare la Posta in arrivo, progetti senza prossima azione, schede ferme da N giorni, solleciti scaduti, scadenze superate, i prossimi 7 giorni e blocchi con tutto ciò che ciascuno trattiene nel grafo. La conclusione della revisione resta nella cronologia.
 
@@ -175,6 +189,8 @@ DATA=data-demo npm start       # http://127.0.0.1:3111
 
 `npm test` esegue i test unitari e di integrazione (vitest). `npm run e2e` avvia un server temporaneo, carica i dati dimostrativi e percorre l'interfaccia in Chromium con Playwright, in tema chiaro e scuro, a 1366 e 390 px, con axe. L'e2e richiede la CLI impacchettata (`ops/package.sh`); imposta `CHROMIUM_PATH` per usare il Chromium di sistema.
 
+`npm run seed:demo -- data-demo it` crea la demo in un'altra lingua, e `npm run screenshots` rigenera le immagini di questo README nelle otto lingue, in `docs/screenshots/<lingua>/`.
+
 ## Configurazione
 
 | Variabile | Predefinito | A cosa serve |
@@ -233,6 +249,7 @@ sapucahy next --project ID         prossime azioni per scadenza
 sapucahy review                    revisione settimanale
 sapucahy context --project ID      riprendere un progetto
 sapucahy capture "TESTO"           acquisizione in linguaggio naturale (--raw la disattiva)
+sapucahy capture "TESTO" --lang it  date in un'altra lingua (o config set lang)
 sapucahy log ID "TESTO"            registrare un avanzamento
 sapucahy done ID                   proporre il completamento (--direct lo applica)
 sapucahy tasks list --status "Bloqueado"

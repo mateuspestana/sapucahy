@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import { Check, ArrowRight, Archive, Inbox } from "lucide-react";
 import { useData, date, when, today, Empty } from "./lib";
 import { StatusDot } from "./status";
+import { tr } from "./i18n";
 
 const STEPS = [
   ["inbox", "Esvaziar a Entrada", "Decida o destino de cada captura: organize, defina a próxima ação ou arquive."],
@@ -12,7 +13,7 @@ const STEPS = [
   ["overdue", "Prazos atrasados", "Renegocie, conclua ou ajuste o prazo."],
   ["upcoming", "Próximos 7 dias", "O que vence nesta semana. Agende blocos de trabalho para o que importa."],
   ["blocked", "Bloqueios e impacto", "Fichas bloqueadas e tudo o que depende delas."],
-] as const;
+].map(([key, title, help]) => [key, tr(title), tr(help)]);
 
 function NextAction({ ctx, record }) {
   const [value, setValue] = useState("");
@@ -31,12 +32,12 @@ function NextAction({ ctx, record }) {
       }}
     >
       <input
-        aria-label={"Próxima ação para " + record.title}
-        placeholder="Próxima ação"
+        aria-label={tr("Próxima ação para {title}", { title: record.title })}
+        placeholder={tr("Próxima ação")}
         value={value}
         onChange={(e) => setValue(e.target.value)}
       />
-      <button disabled={!value.trim() || ctx.busy}>Definir</button>
+      <button disabled={!value.trim() || ctx.busy}>{tr("Definir")}</button>
     </form>
   );
 }
@@ -51,7 +52,7 @@ function Item({ ctx, r, children = null }: any) {
           {r.title}
         </button>
         <small>
-          {[parent?.title, r.owner, r.due && "prazo " + date(r.due), r.follow && "cobrar " + date(r.follow), "atualizada " + when(r.updated, { dateStyle: "short" })]
+          {[parent?.title, r.owner, r.due && tr("prazo {date}", { date: date(r.due) }), r.follow && tr("cobrar {date}", { date: date(r.follow) }), tr("atualizada {when}", { when: when(r.updated, { dateStyle: "short" }) })]
             .filter(Boolean)
             .join(" · ")}
         </small>
@@ -61,13 +62,13 @@ function Item({ ctx, r, children = null }: any) {
         {r.inbox && (
           <button onClick={() => ctx.save(r, { inbox: false })}>
             <Inbox aria-hidden="true" />
-            Organizada
+            {tr("Organizada")}
           </button>
         )}
         {r.type === "task" && (
           <button onClick={() => ctx.save(r, { archived: true })}>
             <Archive aria-hidden="true" />
-            Arquivar
+            {tr("Arquivar")}
           </button>
         )}
       </div>
@@ -80,18 +81,18 @@ export function Review({ ctx }) {
   const review = useData("review");
   const [step, setStep] = useState(0);
   const data = review.data;
-  if (!data) return <p className="hint">{review.error ? "Não foi possível carregar a revisão." : "Carregando…"}</p>;
+  if (!data) return <p className="hint">{review.error ? tr("Não foi possível carregar a revisão.") : tr("Carregando…")}</p>;
   const [key, title, help] = STEPS[step];
   const list = data[key] || [];
   return (
     <div className="review">
       <p className="lede">
         {data.lastReview
-          ? "Última revisão em " + when(data.lastReview, { dateStyle: "long" }) + "."
-          : "Primeira revisão por aqui."}{" "}
-        Passe por cada etapa; as mudanças valem na hora.
+          ? tr("Última revisão em {date}.", { date: when(data.lastReview, { dateStyle: "long" }) })
+          : tr("Primeira revisão por aqui.")}{" "}
+        {tr("Passe por cada etapa; as mudanças valem na hora.")}
       </p>
-      <ol className="steps" aria-label="Etapas da revisão">
+      <ol className="steps" aria-label={tr("Etapas da revisão")}>
         {STEPS.map(([k, label], i) => (
           <li key={k}>
             <button
@@ -109,7 +110,7 @@ export function Review({ ctx }) {
         <h2 id="review-step">{title}</h2>
         <p className="hint">{help}</p>
         {list.length === 0 ? (
-          <Empty title="Nada aqui.">Siga para a próxima etapa.</Empty>
+          <Empty title={tr("Nada aqui.")}>{tr("Siga para a próxima etapa.")}</Empty>
         ) : (
           <ul className="reviewList">
             {key === "blocked"
@@ -117,8 +118,8 @@ export function Review({ ctx }) {
                   <Item key={task.id} ctx={ctx} r={task}>
                     <p className="impact">
                       {affects.length
-                        ? "Segura " + affects.length + (affects.length > 1 ? " fichas: " : " ficha: ") + affects.map((a) => a.title).join(", ")
-                        : "Nada depende dela."}
+                        ? tr("Segura {n} ficha: {list}|Segura {n} fichas: {list}", { n: affects.length, list: affects.map((a) => a.title).join(", ") })
+                        : tr("Nada depende dela.")}
                     </p>
                   </Item>
                 ))
@@ -127,10 +128,10 @@ export function Review({ ctx }) {
         )}
       </section>
       <div className="actions stepNav">
-        {step > 0 && <button onClick={() => setStep(step - 1)}>Etapa anterior</button>}
+        {step > 0 && <button onClick={() => setStep(step - 1)}>{tr("Etapa anterior")}</button>}
         {step < STEPS.length - 1 ? (
           <button className="primary" onClick={() => setStep(step + 1)}>
-            Próxima etapa
+            {tr("Próxima etapa")}
             <ArrowRight aria-hidden="true" />
           </button>
         ) : (
@@ -140,7 +141,7 @@ export function Review({ ctx }) {
             onClick={() => ctx.send("review/done", {}, () => { setStep(0); review.refetch(); })}
           >
             <Check aria-hidden="true" />
-            Concluir revisão de {date(today(), { day: "numeric", month: "long" })}
+            {tr("Concluir revisão de {date}", { date: date(today(), { day: "numeric", month: "long" }) })}
           </button>
         )}
       </div>

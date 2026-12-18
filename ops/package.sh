@@ -4,7 +4,7 @@ set -eu
 mkdir -p reports
 version=$(node -p 'require("./package.json").version')
 dir=$(mktemp -d)
-cp -R cli.mjs capture.mjs skills LICENSE "$dir/"
+cp -R cli.mjs capture.mjs locale.mjs skills LICENSE "$dir/"
 node --input-type=module - "$dir" <<'JS'
 import {readFileSync,writeFileSync} from 'node:fs'
 const {name,version,description,bin,type,license,author,repository,engines,files}=JSON.parse(readFileSync('package.json'))

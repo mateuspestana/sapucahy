@@ -2,7 +2,7 @@ FROM node:26-bookworm-slim AS build
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci
-COPY statuses.json *.tsx capture.mjs csv.mjs style.css index.html tsconfig.json vite.config.mjs ./
+COPY statuses.json *.tsx i18n.ts capture.mjs csv.mjs locale.mjs messages.mjs style.css index.html tsconfig.json vite.config.mjs ./
 COPY public ./public
 RUN npm run build && npm prune --omit=dev
 

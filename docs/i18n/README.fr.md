@@ -20,9 +20,8 @@
   <a href="README.la.md">Latine</a>
 </p>
 
-> L'interface, les messages de la CLI et la saisie en langage naturel sont en portugais du Brésil. L'API, le schéma OpenAPI et les identifiants du code ne dépendent pas de la langue.
 
-![Aujourd'hui, thème clair](../screenshots/hoje-light-1366.png)
+![Aujourd'hui, thème clair](../screenshots/fr/hoje-light-1366.png)
 
 ## Présentation
 
@@ -66,11 +65,11 @@ Là où Sapucahy l'emporte : vous décidez où vivent les données et ce que cha
 
 | | |
 |---|---|
-| ![Tableau, thème sombre](../screenshots/quadro-dark-1366.png) | ![Graphe des dépendances](../screenshots/grafo-dark-1366.png) |
+| ![Tableau, thème sombre](../screenshots/fr/quadro-dark-1366.png) | ![Graphe des dépendances](../screenshots/fr/grafo-dark-1366.png) |
 | **Tableau** avec glisser-déposer à la souris ou au toucher ; au clavier, la puce de statut déplace la fiche | **Graphe** en couches (de ce qui précède à ce qui suit), avec mode impact |
-| ![Fiche ouverte](../screenshots/ficha-light-1366.png) | ![Revue hebdomadaire](../screenshots/revisao-light-1366.png) |
+| ![Fiche ouverte](../screenshots/fr/ficha-light-1366.png) | ![Revue hebdomadaire](../screenshots/fr/revisao-light-1366.png) |
 | **Fiche** avec checklist, notes en Markdown, avancées et historique | **Revue hebdomadaire** guidée en sept étapes |
-| ![Saisie en langage naturel](../screenshots/captura-light-1366.png) | <img src="../screenshots/hoje-dark-390.png" alt="Aujourd'hui sur mobile, thème sombre" width="260"> |
+| ![Saisie en langage naturel](../screenshots/fr/captura-light-1366.png) | <img src="../screenshots/fr/hoje-dark-390.png" alt="Aujourd'hui sur mobile, thème sombre" width="260"> |
 | **Saisie** en langage naturel, avec puces supprimables | **Mobile**, thème sombre |
 
 **Organisation.** Les Spaces (domaines de vie) contiennent des projets et sous-projets. Les projets contiennent des fiches et des collections. Une collection a ses propres champs (texte, nombre, sélection, date, URL, case à cocher) et des vues tableau, kanban et calendrier. Les fiches ont un statut, un responsable, une échéance, une date de relance, une prochaine action, une checklist, des notes en Markdown et une priorité du jour.
@@ -78,10 +77,25 @@ Là où Sapucahy l'emporte : vous décidez où vivent les données et ce que cha
 **Saisie en langage naturel**, sans IA, dans le navigateur (touche `C`) et dans la CLI :
 
 ```
-Revisar contrato sexta #Atlas @Bruno ! +pedir minuta
+Relire le contrat demain #Atlas @Bruno ! +appeler Ana
 ```
 
-devient la fiche « Revisar contrato » (relire le contrat), à rendre vendredi prochain, dans le projet Atlas, confiée à Bruno, prioritaire aujourd'hui, avec la prochaine action « pedir minuta » (demander le projet de texte). L'analyseur comprend les dates en portugais : hoje, amanhã, depois de amanhã, jours de la semaine, « dia 20 », 20/12, dates ISO, « em 3 dias », « daqui a 2 semanas », « próxima semana » et « fim do mês ». Avant l'enregistrement, chaque élément reconnu s'affiche sous forme de puce que vous pouvez écarter.
+devient la fiche « Relire le contrat », à rendre demain, dans le projet Atlas, confiée à Bruno, prioritaire aujourd'hui, avec la prochaine action « appeler Ana ». En français, l'analyseur comprend aujourd'hui, demain, après-demain, les jours de la semaine (« vendredi », « vendredi prochain »), « le 20 », 20/12, les dates ISO, « dans 3 jours », « dans 2 semaines », « la semaine prochaine » et « fin du mois ». Avant l'enregistrement, chaque élément reconnu s'affiche sous forme de puce que vous pouvez écarter.
+
+**Langues.** L'interface existe en portugais, anglais, espagnol, français, italien, latin, russe et chinois. Le sélecteur se trouve en bas de la barre latérale et sur l'écran de connexion ; la palette (`⌘K`) change aussi la langue, et le choix est enregistré dans le navigateur. Dates, pluriels et jours de la semaine suivent la langue, et la saisie lit les dates dans la langue choisie :
+
+| Langue | Dates comprises par la saisie |
+|---|---|
+| Português | `amanhã`, `sexta`, `dia 20`, `em 3 dias`, `fim do mês` |
+| English | `tomorrow`, `next friday`, `in 3 days`, `on the 20th`, `12/20` |
+| Español | `mañana`, `pasado mañana`, `el viernes`, `en 3 días`, `el día 20` |
+| Français | `demain`, `après-demain`, `vendredi prochain`, `dans 3 jours`, `le 20` |
+| Italiano | `domani`, `dopodomani`, `venerdì`, `tra 3 giorni`, `entro fine mese` |
+| Latina | `cras`, `perendie`, `die Veneris`, `post 3 dies` |
+| Русский | `завтра`, `в пятницу`, `через 3 дня`, `20 числа` |
+| 中文 | `明天`, `周五`, `3天后`, `12月25日` |
+
+Changer de langue ne touche pas à la base : statuts, noms d'écrans et de blocs sont stockés en portugais et seul leur affichage change. L'API, la CLI et la skill répondent en portugais. Dans la CLI, `--lang fr` (ou `sapucahy config set lang fr`) fait lire à la saisie les dates d'une autre langue.
 
 **Revue hebdomadaire.** Un écran par étapes : vider la Boîte de réception, projets sans prochaine action, fiches inactives depuis N jours, relances échues, échéances dépassées, les 7 prochains jours et blocages avec tout ce que chacun retient dans le graphe. La fin de la revue est consignée dans l'historique.
 
@@ -175,6 +189,8 @@ DATA=data-demo npm start       # http://127.0.0.1:3111
 
 `npm test` lance les tests unitaires et d'intégration (vitest). `npm run e2e` démarre un serveur temporaire, charge les données de démonstration et parcourt l'interface dans Chromium avec Playwright, en thème clair et sombre, à 1366 et 390 px, avec axe. Le test e2e a besoin de la CLI empaquetée (`ops/package.sh`) ; définissez `CHROMIUM_PATH` pour utiliser le Chromium du système.
 
+`npm run seed:demo -- data-demo fr` crée la démonstration dans une autre langue, et `npm run screenshots` régénère les captures de ce README dans les huit langues, dans `docs/screenshots/<langue>/`.
+
 ## Configuration
 
 | Variable | Défaut | Rôle |
@@ -233,6 +249,7 @@ sapucahy next --project ID         prochaines actions par échéance
 sapucahy review                    revue hebdomadaire
 sapucahy context --project ID      reprendre un projet
 sapucahy capture "TEXTE"           saisie en langage naturel (--raw la désactive)
+sapucahy capture "TEXTE" --lang fr  dates dans une autre langue (ou config set lang)
 sapucahy log ID "TEXTE"            consigner une avancée
 sapucahy done ID                   proposer l'achèvement (--direct l'applique)
 sapucahy tasks list --status "Bloqueado"

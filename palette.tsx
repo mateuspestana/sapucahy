@@ -1,6 +1,7 @@
 // Command palette (⌘K) and global keyboard shortcuts.
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Search, CornerDownLeft } from "lucide-react";
+import { tr } from "./i18n";
 
 export type Command = {
   id: string;
@@ -46,8 +47,8 @@ export function Palette({ commands, close }: { commands: Command[]; close: () =>
           aria-expanded="true"
           aria-controls="palette-list"
           aria-activedescendant={results[current] ? "cmd-" + results[current].id : undefined}
-          aria-label="Buscar ou executar um comando"
-          placeholder="Buscar fichas, projetos ou ações"
+          aria-label={tr("Buscar ou executar um comando")}
+          placeholder={tr("Buscar fichas, projetos ou ações")}
           value={query}
           onChange={(e) => {
             setQuery(e.target.value);
@@ -65,8 +66,8 @@ export function Palette({ commands, close }: { commands: Command[]; close: () =>
           }}
         />
       </div>
-      <ul id="palette-list" role="listbox" ref={list} aria-label="Resultados">
-        {results.length === 0 && <li className="hint">Nada encontrado para “{query}”.</li>}
+      <ul id="palette-list" role="listbox" ref={list} aria-label={tr("Resultados")}>
+        {results.length === 0 && <li className="hint">{tr("Nada encontrado para “{query}”.", { query })}</li>}
         {results.map((c, i) => {
           const heading = c.group !== group;
           group = c.group;
@@ -102,12 +103,12 @@ export function Palette({ commands, close }: { commands: Command[]; close: () =>
 }
 
 export const SHORTCUTS: [string, string][] = [
-  ["⌘ K  ou  /", "Abrir a paleta de comandos"],
+  ["⌘ K  |  /", "Abrir a paleta de comandos"],
   ["C", "Capturar"],
   ["J  /  K", "Próxima / anterior ficha da lista"],
-  ["Enter  ou  E", "Abrir a ficha em foco"],
+  ["Enter  |  E", "Abrir a ficha em foco"],
   ["X", "Concluir a ficha em foco"],
-  ["1 a 7", "Mudar o status da ficha em foco"],
+  ["1–7", "Mudar o status da ficha em foco"],
   ["P", "Alternar prioridade de hoje"],
   ["G  H", "Ir para Hoje"],
   ["G  E", "Ir para Entrada"],
@@ -120,24 +121,24 @@ export const SHORTCUTS: [string, string][] = [
 export function ShortcutHelp() {
   return (
     <>
-      <h2>Atalhos de teclado</h2>
+      <h2>{tr("Atalhos de teclado")}</h2>
       <dl className="shortcuts">
         {SHORTCUTS.map(([k, d]) => (
           <div key={k}>
             <dt>
               {k.split(/\s{2,}/).map((part, i) =>
-                ["ou", "/"].includes(part) ? (
-                  <span key={i}> {part} </span>
+                ["|", "/"].includes(part) ? (
+                  <span key={i}> {part === "|" ? tr("ou") : part} </span>
                 ) : (
                   <kbd key={i}>{part}</kbd>
                 ),
               )}
             </dt>
-            <dd>{d}</dd>
+            <dd>{tr(d)}</dd>
           </div>
         ))}
       </dl>
-      <p className="hint">Os atalhos não disparam enquanto você digita num campo.</p>
+      <p className="hint">{tr("Os atalhos não disparam enquanto você digita num campo.")}</p>
     </>
   );
 }

@@ -39,6 +39,7 @@ import {
   Eye,
   PencilLine,
   Download,
+  Languages,
 } from "lucide-react";
 import "./style.css";
 import {
@@ -75,16 +76,17 @@ import { Importer } from "./importer";
 import { Feeds } from "./feeds";
 import { Board } from "./board";
 import { Palette, ShortcutHelp, useShortcuts, type Command } from "./palette";
+import { tr, tj, lang, languages, setLang, collation } from "./i18n";
 
 applyTheme(savedTheme());
 const fixed = {
-  title: "Ficha",
-  status: "Status",
-  owner: "Responsável",
-  due: "Prazo",
-  next: "Próxima ação",
-  updated: "Atualização",
-  follow: "Cobrar em",
+  title: tr("Ficha"),
+  status: tr("Status"),
+  owner: tr("Responsável"),
+  due: tr("Prazo"),
+  next: tr("Próxima ação"),
+  updated: tr("Atualização"),
+  follow: tr("Cobrar em"),
 };
 const icons = {
   Tabela: Table2,
@@ -136,18 +138,34 @@ const screens = {
   Agentes: Bot,
 };
 const footerScreens = ["Sugestões", "Histórico", "Agentes"];
-const types = {
-  space: "Space",
-  project: "projeto",
-  collection: "coleção",
-  task: "ficha",
-  block: "bloco de trabalho",
-  link: "relação",
-  view: "visualização",
-  update: "avanço",
-  capture: "captura",
-  search: "busca",
+// Dialog titles per record type: [creating, editing].
+const headings = {
+  space: ["Novo Space", "Editar Space"],
+  project: ["Novo projeto", "Editar projeto"],
+  collection: ["Nova coleção", "Editar coleção"],
+  task: ["Nova ficha", "Editar ficha"],
+  block: ["Novo bloco de trabalho", "Editar bloco de trabalho"],
+  link: ["Nova relação", "Editar relação"],
+  view: ["Nova visualização", "Editar visualização"],
+  capture: ["Nova captura", "Editar captura"],
 };
+const themeName = { auto: "automático", light: "claro", dark: "escuro" };
+// Translated labels for stored Portuguese values (status, blocks, templates…).
+const labelled = (values: string[]) => values.map((v) => ({ id: v, title: tr(v) }));
+function LanguagePicker() {
+  return (
+    <label className="langPicker">
+      <Languages aria-hidden="true" />
+      <select aria-label={tr("Idioma")} value={lang} onChange={(e) => setLang(e.target.value)}>
+        {languages.map((l) => (
+          <option key={l.code} value={l.code} lang={l.tag}>
+            {l.name}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}
 function Login({ setup }) {
   const [error, set] = state("");
   return (
@@ -169,15 +187,15 @@ function Login({ setup }) {
       >
         <img width="64" src="/star.svg" alt="" />
         <h1>Sapucahy</h1>
-        <p>{setup ? "Prepare seu espaço pessoal." : "Entre para continuar."}</p>
+        <p>{setup ? tr("Prepare seu espaço pessoal.") : tr("Entre para continuar.")}</p>
         {setup && (
           <label>
-            Código de ativação
+            {tr("Código de ativação")}
             <input required name="code" autoComplete="off" />
           </label>
         )}
         <label>
-          {setup ? "Crie sua senha · mínimo 12 caracteres" : "Senha"}
+          {setup ? tr("Crie sua senha · mínimo 12 caracteres") : tr("Senha")}
           <input
             name="password"
             type="password"
@@ -187,9 +205,10 @@ function Login({ setup }) {
           />
         </label>
         <button className="primary">
-          {setup ? "Criar minha conta" : "Entrar"}
+          {setup ? tr("Criar minha conta") : tr("Entrar")}
         </button>
         <p role="alert">{error}</p>
+        <LanguagePicker />
       </form>
     </main>
   );
@@ -200,14 +219,15 @@ function App() {
     return (
       <main className="login">
         <p role="alert">
-          Sem conexão com o servidor.{" "}
-          <button onClick={() => session.refetch()}>Tentar novamente</button>
+          {tr("Sem conexão com o servidor.")}{" "}
+          <button onClick={() => session.refetch()}>{tr("Tentar novamente")}</button>
         </p>
       </main>
     );
   if (!session.data) return null;
   runtime.tz = session.data.timezone || runtime.tz;
-  runtime.owner = session.data.owner || runtime.owner;
+  const owner = session.data.owner || "Proprietário";
+  runtime.owner = owner === "Proprietário" ? tr(owner) : owner;
   return session.data.logged ? (
     <Planner />
   ) : (
@@ -379,7 +399,7 @@ function Planner() {
                 <Button
                   icon={ChevronRight}
                   className={closed[r.id] ? "" : "down"}
-                  label={"Alternar " + r.title}
+                  label={tr("Alternar {title}", { title: r.title })}
                   onClick={() => collapse({ ...closed, [r.id]: !closed[r.id] })}
                 />
               ) : (
@@ -428,32 +448,35 @@ function Planner() {
     day: today(),
   };
   const commands: Command[] = [
-    { id: "capture", label: "Capturar", group: "Ações", keys: "C", icon: Plus, run: capture },
+    { id: "capture", label: tr("Capturar"), group: tr("Ações"), keys: "C", icon: Plus, run: capture },
     ...(projects.length
-      ? [{ id: "task", label: "Nova ficha", group: "Ações", icon: Plus, run: () => newTask() }]
+      ? [{ id: "task", label: tr("Nova ficha"), group: tr("Ações"), icon: Plus, run: () => newTask() }]
       : []),
-    { id: "space", label: "Novo Space", group: "Ações", icon: Plus, run: () => add("space") },
+    { id: "space", label: tr("Novo Space"), group: tr("Ações"), icon: Plus, run: () => add("space") },
     ...(root && root.type !== "collection" && root.type !== "task"
       ? [
-          { id: "project", label: "Novo projeto em " + root.title, group: "Ações", icon: Folder, run: () => add("project") },
-          { id: "collection", label: "Nova coleção em " + root.title, group: "Ações", icon: Table2, run: () => add("collection") },
+          { id: "project", label: tr("Novo projeto em {name}", { name: root.title }), group: tr("Ações"), icon: Folder, run: () => add("project") },
+          { id: "collection", label: tr("Nova coleção em {name}", { name: root.title }), group: tr("Ações"), icon: Table2, run: () => add("collection") },
         ]
       : []),
     ...(root?.type === "collection"
-      ? [{ id: "import", label: "Importar CSV em " + root.title, group: "Ações", icon: Upload, run: () => show({ type: "import" }) }]
+      ? [{ id: "import", label: tr("Importar CSV em {name}", { name: root.title }), group: tr("Ações"), icon: Upload, run: () => show({ type: "import" }) }]
       : []),
     {
       id: "theme",
-      label: "Alternar tema (" + { auto: "automático", light: "claro", dark: "escuro" }[theme] + ")",
-      group: "Ações",
+      label: tr("Alternar tema ({theme})", { theme: tr(themeName[theme]) }),
+      group: tr("Ações"),
       icon: SunMoon,
       run: () => cycleTheme(),
     },
-    { id: "keys", label: "Atalhos de teclado", group: "Ações", keys: "?", icon: Keyboard, run: () => show({ type: "shortcuts" }) },
+    { id: "keys", label: tr("Atalhos de teclado"), group: tr("Ações"), keys: "?", icon: Keyboard, run: () => show({ type: "shortcuts" }) },
+    ...languages
+      .filter((l) => l.code !== lang)
+      .map((l) => ({ id: "lang-" + l.code, label: l.name, hint: tr("Idioma"), group: tr("Idioma"), icon: Languages, run: () => setLang(l.code) })),
     ...Object.entries(screens).map(([name, icon]) => ({
       id: "go-" + name,
-      label: name,
-      group: "Ir para",
+      label: tr(name),
+      group: tr("Ir para"),
       icon,
       run: () => pick(name),
     })),
@@ -461,23 +484,23 @@ function Planner() {
       id: p.id,
       label: p.title,
       hint: ancestors(p).slice(0, -1).map((a) => a.title).join(" / ") || "Space",
-      group: "Projetos",
+      group: tr("Projetos"),
       icon: p.type === "space" ? Layers : Folder,
       run: () => pick(p.id),
     })),
     ...of("collection").map((c) => ({
       id: c.id,
       label: c.title,
-      hint: "Coleção em " + by(c.parent)?.title,
-      group: "Projetos",
+      hint: tr("Coleção em {name}", { name: by(c.parent)?.title }),
+      group: tr("Projetos"),
       icon: Table2,
       run: () => pick(c.id),
     })),
     ...[...open, ...tasks.filter((t) => !isOpen(t))].map((t) => ({
       id: t.id,
       label: t.title,
-      hint: [t.status, by(t.parent)?.title, t.next].filter(Boolean).join(" · "),
-      group: "Fichas",
+      hint: [tr(t.status), by(t.parent)?.title, t.next].filter(Boolean).join(" · "),
+      group: tr("Fichas"),
       run: () => edit(t),
     })),
   ];
@@ -490,7 +513,7 @@ function Planner() {
   const quick = (
     <button className="primary" onClick={capture}>
       <Plus aria-hidden="true" />
-      {projects.length ? "Capturar" : "Criar Space"}
+      {projects.length ? tr("Capturar") : tr("Criar Space")}
       <kbd>C</kbd>
     </button>
   );
@@ -504,9 +527,9 @@ function Planner() {
           onClick={() => pick(name)}
         >
           <I aria-hidden="true" />
-          {name}
+          {tr(name)}
           {name === "Sugestões" && pending.length > 0 && (
-            <b className="badge" aria-label={pending.length + " pendentes"}>
+            <b className="badge" aria-label={tr("{n} pendente|{n} pendentes", { n: pending.length })}>
               {pending.length}
             </b>
           )}
@@ -516,7 +539,7 @@ function Planner() {
   const err = error && (
     <p role="alert" className="error">
       {error}
-      <Button icon={X} label="Dispensar" onClick={() => warn("")} />
+      <Button icon={X} label={tr("Dispensar")} onClick={() => warn("")} />
     </p>
   );
   return (
@@ -533,20 +556,21 @@ function Planner() {
         {quick}
         <button onClick={() => show({ type: "search" })}>
           <Search aria-hidden="true" />
-          Buscar<kbd>⌘ K</kbd>
+          {tr("Buscar")}<kbd>⌘ K</kbd>
         </button>
         {nav(Object.keys(screens).filter((k) => !footerScreens.includes(k)))}
         <div className="caption">
-          Spaces
-          <Button icon={Plus} label="Novo Space" onClick={() => add("space")} />
+          {tr("Spaces")}
+          <Button icon={Plus} label={tr("Novo Space")} onClick={() => add("space")} />
         </div>
         <div className="branches">{tree()}</div>
         <footer>
           {nav(footerScreens)}
           <button onClick={() => send("logout", {}, () => location.reload())}>
             <LogOut aria-hidden="true" />
-            Sair
+            {tr("Sair")}
           </button>
+          <LanguagePicker />
         </footer>
       </aside>
       <main>
@@ -554,7 +578,7 @@ function Planner() {
           <Button
             className="mobile"
             icon={PanelLeft}
-            label="Menu"
+            label={tr("Menu")}
             onClick={() => toggle(!drawer)}
           />
           <div className="crumb">
@@ -565,16 +589,16 @@ function Planner() {
                     <ChevronRight />
                   </button>
                 ))
-              : "Planner de " + runtime.owner}
+              : tr("Planner de {owner}", { owner: runtime.owner })}
           </div>
-          <Button icon={Search} label="Buscar e comandos (⌘ K)" onClick={() => show({ type: "search" })} />
-          <Button icon={Plus} label="Capturar (C)" onClick={capture} />
+          <Button icon={Search} label={tr("Buscar e comandos") + " (⌘ K)"} onClick={() => show({ type: "search" })} />
+          <Button icon={Plus} label={tr("Capturar") + " (C)"} onClick={capture} />
           <Button
             icon={ThemeIcon}
-            label={"Tema: " + { auto: "automático", light: "claro", dark: "escuro" }[theme]}
+            label={tr("Tema: {theme}", { theme: tr(themeName[theme]) })}
             onClick={cycleTheme}
           />
-          <Button icon={Keyboard} label="Atalhos de teclado (?)" className="wide-only" onClick={() => show({ type: "shortcuts" })} />
+          <Button icon={Keyboard} label={tr("Atalhos de teclado") + " (?)"} className="wide-only" onClick={() => show({ type: "shortcuts" })} />
           <span className="avatar" title={runtime.owner} aria-hidden="true">
             {initials(runtime.owner)}
           </span>
@@ -582,25 +606,25 @@ function Planner() {
         <article>
           {!modal && err}
           {records.error && (
-            <p role="alert">Não foi possível atualizar os dados.</p>
+            <p role="alert">{tr("Não foi possível atualizar os dados.")}</p>
           )}
           <div className="heading">
             <div>
               <h1>
                 {root?.color && <i className="spaceMark" style={{ background: root.color }} aria-hidden="true" />}
-                {root?.title || place}
+                {root?.title || tr(place)}
               </h1>
               {!root && ["Hoje", "Próximos dias", "Revisão"].includes(place) && (
                 <p className="dateline">
                   {date(today(), { weekday: "long", day: "numeric", month: "long" })}
                 </p>
               )}
-              {root?.private && <p className="dateline">Privado · fora do alcance dos agentes</p>}
+              {root?.private && <p className="dateline">{tr("Privado · fora do alcance dos agentes")}</p>}
             </div>
             {root && (
               <Button
                 icon={Settings2}
-                label="Personalizar"
+                label={tr("Personalizar")}
                 onClick={() => edit(root)}
               />
             )}
@@ -610,11 +634,11 @@ function Planner() {
                   <>
                     <button onClick={() => add("project")}>
                       <Plus />
-                      Projeto
+                      {tr("Projeto")}
                     </button>
                     <button onClick={() => add("collection")}>
                       <Plus />
-                      Coleção
+                      {tr("Coleção")}
                     </button>
                   </>
                 )}
@@ -623,7 +647,7 @@ function Planner() {
                   onClick={() => (projects.length ? newTask() : add("space"))}
                 >
                   <Plus />
-                  {projects.length ? "Nova ficha" : "Novo Space"}
+                  {projects.length ? tr("Nova ficha") : tr("Novo Space")}
                 </button>
               </div>
             )}
@@ -631,10 +655,10 @@ function Planner() {
           {!projects.length && !records.isPending && (
             <section className="welcome">
               <img src="/star.svg" alt="" width="56" height="56" />
-              <h2>Onde vamos começar?</h2>
+              <h2>{tr("Onde vamos começar?")}</h2>
               <p>
-                Um Space reúne uma área da vida, como Trabalho ou Casa. Dentro dele ficam projetos, fichas e coleções.
-                Depois, pressione C a qualquer momento para capturar uma ideia.
+                {tr("Um Space reúne uma área da vida, como Trabalho ou Casa. Dentro dele ficam projetos, fichas e coleções.")}{" "}
+                {tr("Depois, pressione C a qualquer momento para capturar uma ideia.")}
               </p>
               {quick}
             </section>
@@ -651,7 +675,7 @@ function Planner() {
                       onClick={() => tabTo(name)}
                     >
                       <I />
-                      {name}
+                      {tr(name)}
                     </button>
                   );
                 })}
@@ -663,7 +687,7 @@ function Planner() {
                     checked={deep}
                     onChange={(e) => setDeep(e.target.checked)}
                   />
-                  Incluir subprojetos
+                  {tr("Incluir subprojetos")}
                 </label>
               )}
               <Workspace key={place} ctx={ctx} mode={mode} />
@@ -693,10 +717,7 @@ function Planner() {
             <>
               <h2>{modal.title}</h2>
               <p>
-                Ocorrência prevista para{" "}
-                {date(modal.due, { dateStyle: "long" })}. Crie uma ficha
-                independente para trabalhar nesta data ou edite a série para
-                ajustar as próximas previsões.
+                {tr("Ocorrência prevista para {date}. Crie uma ficha independente para trabalhar nesta data ou edite a série para ajustar as próximas previsões.", { date: date(modal.due, { dateStyle: "long" }) })}
               </p>
               <div className="actions">
                 <button
@@ -714,10 +735,10 @@ function Planner() {
                     )
                   }
                 >
-                  Criar ficha desta data
+                  {tr("Criar ficha desta data")}
                 </button>
                 <button onClick={() => edit(by(modal.series))}>
-                  Editar série
+                  {tr("Editar série")}
                 </button>
               </div>
             </>
@@ -740,7 +761,7 @@ function Planner() {
 function List({
   ctx,
   items,
-  empty = "Nenhuma ficha aqui.",
+  empty = tr("Nenhuma ficha aqui."),
   detail = "next",
 }: any) {
   return items.length ? (
@@ -749,14 +770,14 @@ function List({
         <Button
           className={"star" + (r.priority === today() ? " gold" : "")}
           icon={Star}
-          label={(r.priority === today() ? "Remover das" : "Marcar como") + " prioridades de hoje"}
+          label={r.priority === today() ? tr("Remover das prioridades de hoje") : tr("Marcar como prioridade de hoje")}
           aria-pressed={r.priority === today()}
           onClick={() =>
             ctx.save(r, { priority: r.priority === today() ? "" : today() })
           }
         />
         <button className="grow" data-focus onClick={() => ctx.edit(r)}>
-          <i className={"dot st-" + statusKeyOf(r.status)} title={r.status} aria-hidden="true" />
+          <i className={"dot st-" + statusKeyOf(r.status)} title={tr(r.status)} aria-hidden="true" />
           <span>
             {r.title}
             <small>{r[detail] || ctx.by(r.parent)?.title}</small>
@@ -782,7 +803,7 @@ function Predicted({ ctx, rows, day }) {
         className="forecast"
         onClick={() => ctx.edit({ ...p, type: "prediction" })}
       >
-        <span>Prevista</span>
+        <span>{tr("Prevista")}</span>
         {p.title}
       </button>
     ));
@@ -801,24 +822,24 @@ function Daily({ ctx, page }) {
       <>
         <button className="primary" onClick={() => add("capture")}>
           <Plus />
-          Capturar ideia
+          {tr("Capturar ideia")}
         </button>
         <List
           ctx={ctx}
           items={open.filter((x) => x.inbox)}
-          empty="Entrada em dia. Pressione C para capturar uma ideia."
+          empty={tr("Entrada em dia. Pressione C para capturar uma ideia.")}
         />
       </>
     );
   if (page === "Na mão de quem?" && !open.length)
-    return <Empty title="Nenhuma ficha aberta." />;
+    return <Empty title={tr("Nenhuma ficha aberta.")} />;
   if (page === "Na mão de quem?")
-    return [...new Set(open.map((r) => r.owner || "Sem responsável"))].map(
+    return [...new Set(open.map((r) => r.owner || tr("Sem responsável")))].map(
       (person: string) => (
         <section key={person}>
           <h2>{person}</h2>
           {open
-            .filter((r) => (r.owner || "Sem responsável") === person)
+            .filter((r) => (r.owner || tr("Sem responsável")) === person)
             .map((r) => (
               <div key={r.id} className="line" data-row={r.id}>
                 <button className="grow" data-focus onClick={() => edit(r)}>
@@ -826,12 +847,12 @@ function Daily({ ctx, page }) {
                   <span>
                     {r.title}
                     <small>
-                      {r.status} · atualizada {when(r.updated)}
-                      {r.follow && " · cobrar " + date(r.follow)}
+                      {tr(r.status)} · {tr("atualizada {when}", { when: when(r.updated) })}
+                      {r.follow && " · " + tr("cobrar {date}", { date: date(r.follow) })}
                     </small>
                   </span>
                 </button>
-                {r.follow && r.follow <= today() && <span className="due late">cobrar</span>}
+                {r.follow && r.follow <= today() && <span className="due late">{tr("cobrar")}</span>}
               </div>
             ))}
         </section>
@@ -862,7 +883,7 @@ function Daily({ ctx, page }) {
           empty={
             forecasts.some((f) => f.due === d)
               ? ""
-              : "Sem entregas ou cobranças."
+              : tr("Sem entregas ou cobranças.")
           }
         />
       </section>
@@ -871,8 +892,8 @@ function Daily({ ctx, page }) {
     <div className="daily">
       <section>
         <div className="sectionTitle">
-          <h2>Prioridades</h2>
-          <small>{priority.length} de 3</small>
+          <h2>{tr("Prioridades")}</h2>
+          <small>{tr("{done} de {total}", { done: priority.length, total: 3 })}</small>
         </div>
         {priority.map((r, i) => (
           <button key={r.id} className="priority" onClick={() => edit(r)}>
@@ -880,7 +901,7 @@ function Daily({ ctx, page }) {
             <span>
               {r.title}
               <small>
-                {by(r.parent).title} · {r.next || r.status}
+                {by(r.parent).title} · {r.next || tr(r.status)}
               </small>
             </span>
             <ArrowRight />
@@ -888,27 +909,27 @@ function Daily({ ctx, page }) {
         ))}
         {priority.length < 3 && (
           <select
-            aria-label="Adicionar prioridade"
+            aria-label={tr("Adicionar prioridade")}
             value=""
             onChange={(e) => {
               if (e.target.value)
                 ctx.save(by(e.target.value), { priority: day });
             }}
           >
-            <option value="">＋ Escolher prioridade</option>
+            <option value="">＋ {tr("Escolher prioridade")}</option>
             {options(open.filter((r) => !priority.includes(r)))}
           </select>
         )}
-        <h2>Entregas até hoje</h2>
+        <h2>{tr("Entregas até hoje")}</h2>
         <Predicted ctx={ctx} rows={forecasts} day={day} />
         <List
           ctx={ctx}
           items={open
             .filter((r) => r.due && r.due <= day)
             .sort((a, b) => a.due.localeCompare(b.due))}
-          empty="Nenhuma entrega pendente."
+          empty={tr("Nenhuma entrega pendente.")}
         />
-        <h2>Retomar</h2>
+        <h2>{tr("Retomar")}</h2>
         <List
           ctx={ctx}
           items={open
@@ -918,10 +939,10 @@ function Daily({ ctx, page }) {
       </section>
       <section className="agenda">
         <div className="sectionTitle">
-          <h2>Agenda</h2>
+          <h2>{tr("Agenda")}</h2>
           <Button
             icon={Plus}
-            label="Agendar trabalho"
+            label={tr("Agendar trabalho")}
             onClick={() =>
               open.length
                 ? add("block", { parent: open[0].id })
@@ -932,13 +953,13 @@ function Daily({ ctx, page }) {
         {agenda(day).length ? (
           agenda(day)
         ) : (
-          <Empty title="Seu dia está livre.">Agende um bloco para proteger tempo de trabalho.</Empty>
+          <Empty title={tr("Seu dia está livre.")}>{tr("Agende um bloco para proteger tempo de trabalho.")}</Empty>
         )}
-        <h2>Cobrar retorno</h2>
+        <h2>{tr("Cobrar retorno")}</h2>
         <List
           ctx={ctx}
           items={open.filter((r) => r.follow && r.follow <= day)}
-          empty="Nenhuma cobrança para hoje."
+          empty={tr("Nenhuma cobrança para hoje.")}
         />
       </section>
     </div>
@@ -950,7 +971,7 @@ createRoot(document.getElementById("root")).render(
   </QueryClientProvider>,
 );
 function progress(items) {
-  return items.filter((i) => i.done).length + " de " + items.length;
+  return tr("{done} de {total}", { done: items.filter((i) => i.done).length, total: items.length });
 }
 function InlineChecks({ task, ctx }) {
   const [pending, setPending] = state(null);
@@ -959,9 +980,9 @@ function InlineChecks({ task, ctx }) {
   return (
     <details className="inlineChecks">
       <summary
-        aria-label={"Checklist · " + progress(items) + ", " + task.title}
+        aria-label={tr("Checklist") + " · " + progress(items) + ", " + task.title}
       >
-        Checklist · {progress(items)}
+        {tr("Checklist")} · {progress(items)}
       </summary>
       {items.map((item, index) => (
         <label className="inline" key={index}>
@@ -1003,14 +1024,14 @@ function ChecklistEditor({ items, change }) {
   return (
     <div className="checkEditor">
       <div className="sectionTitle">
-        <strong>Checklist</strong>
+        <strong>{tr("Checklist")}</strong>
         {!!items.length && <small aria-live="polite">{progress(items)}</small>}
       </div>
       {items.map((item, i) => (
         <div key={i} className="checkRow">
           <input
             type="checkbox"
-            aria-label={"Marcar " + item.text}
+            aria-label={tr("Marcar {item}", { item: item.text })}
             checked={item.done}
             onChange={(e) => patch(i, { done: e.target.checked })}
           />
@@ -1019,12 +1040,12 @@ function ChecklistEditor({ items, change }) {
             maxLength={500}
             required
             value={item.text}
-            aria-label={"Item " + (i + 1)}
+            aria-label={tr("Item {n}", { n: i + 1 })}
             onChange={(e) => patch(i, { text: e.target.value })}
           />
           <Button
             icon={X}
-            label={"Remover item " + (i + 1)}
+            label={tr("Remover item {n}", { n: i + 1 })}
             onClick={() => change(items.filter((_, n) => n !== i))}
           />
         </div>
@@ -1037,8 +1058,8 @@ function ChecklistEditor({ items, change }) {
             maxLength={500}
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
-            placeholder="Adicionar item"
-            aria-label="Novo item da checklist"
+            placeholder={tr("Adicionar item")}
+            aria-label={tr("Novo item da checklist")}
             onKeyDown={(e) => {
               if (e.key === "Enter" && !e.nativeEvent.isComposing) {
                 e.preventDefault();
@@ -1048,14 +1069,14 @@ function ChecklistEditor({ items, change }) {
           />
           <Button
             icon={Plus}
-            label="Adicionar item à checklist"
+            label={tr("Adicionar item à checklist")}
             onClick={addItem}
             disabled={!draft.trim()}
           />
         </div>
       )}
       {items.length > 0 && (
-        <small>Salvar as marcações mantém o status da ficha.</small>
+        <small>{tr("Salvar as marcações mantém o status da ficha.")}</small>
       )}
     </div>
   );
@@ -1113,7 +1134,7 @@ function Editor({ ctx }) {
           else update(key, e.target.value);
         }}
       >
-        <option value="">Escolher…</option>
+        <option value="">{tr("Escolher…")}</option>
         {options(items)}
       </select>
     </label>
@@ -1167,21 +1188,14 @@ function Editor({ ctx }) {
   };
   return (
     <>
-      <h2>
-        {id
-          ? "Editar "
-          : ["space", "project", "block"].includes(type)
-            ? "Novo "
-            : "Nova "}
-        {types[type]}
-      </h2>
+      <h2>{tr(headings[type]?.[id ? 1 : 0] ?? "Editar")}</h2>
       <form onSubmit={submit}>
         {!["block", "link"].includes(type) &&
-          put("title", "Título", "text", true)}
+          put("title", tr("Título"), "text", true)}
         {["task", "capture", "collection", "project"].includes(type) &&
           select(
             "parent",
-            "Local",
+            tr("Local"),
             projects
               .filter(
                 (p) =>
@@ -1199,11 +1213,11 @@ function Editor({ ctx }) {
           )}
         {["space", "project"].includes(type) && (
           <>
-            {type === "space" && put("color", "Cor do Space", "color")}
-            <Notes label="Resumo" value={x.summary || ""} onChange={(v) => update("summary", v)} />
-            {check("private", "Privado · bloquear todos os agentes")}
+            {type === "space" && put("color", tr("Cor do Space"), "color")}
+            <Notes label={tr("Resumo")} value={x.summary || ""} onChange={(v) => update("summary", v)} />
+            {check("private", tr("Privado · bloquear todos os agentes"))}
             <label>
-              Modelo
+              {tr("Modelo")}
               <select
                 value={x.template}
                 onChange={(e) =>
@@ -1214,18 +1228,18 @@ function Editor({ ctx }) {
                   })
                 }
               >
-                {options(Object.keys(templates))}
+                {options(labelled(Object.keys(templates)))}
               </select>
             </label>
-            <strong>Ordem dos blocos</strong>
+            <strong>{tr("Ordem dos blocos")}</strong>
             {blocks.map((name, i) => (
               <div className="line" key={name}>
-                {name}
+                {tr(name)}
                 {[i - 1, i + 1].map((j, n) => (
                   <Button
                     key={j}
                     icon={n ? ArrowDown : ArrowUp}
-                    label={n ? "Descer" : "Subir"}
+                    label={n ? tr("Descer") : tr("Subir")}
                     disabled={!blocks[j]}
                     onClick={() => {
                       let b = blocks.slice();
@@ -1240,7 +1254,7 @@ function Editor({ ctx }) {
         )}
         {type === "collection" && (
           <>
-            <h3>Campos personalizados</h3>
+            <h3>{tr("Campos personalizados")}</h3>
             {x.fields.map((f, i) => {
               const change = (key, value) =>
                 update(
@@ -1254,27 +1268,20 @@ function Editor({ ctx }) {
                   <div className="actions">
                     <input
                       required
-                      placeholder="Nome do campo"
-                      aria-label="Nome do campo"
+                      placeholder={tr("Nome do campo")}
+                      aria-label={tr("Nome do campo")}
                       value={f.name}
                       onChange={(e) => change("name", e.target.value)}
                     />
                     <select
-                      aria-label="Tipo"
+                      aria-label={tr("Tipo")}
                       value={f.type}
                       onChange={(e) => change("type", e.target.value)}
                     >
-                      {options([
-                        "texto",
-                        "número",
-                        "data",
-                        "seleção",
-                        "checkbox",
-                        "URL",
-                      ])}
+                      {options(labelled(["texto", "número", "data", "seleção", "checkbox", "URL"]))}
                     </select>
                     <Button
-                      label="Remover"
+                      label={tr("Remover")}
                       icon={X}
                       onClick={() =>
                         update(
@@ -1287,7 +1294,7 @@ function Editor({ ctx }) {
                   {f.type === "seleção" && (
                     <input
                       required
-                      placeholder="Opções separadas por vírgula"
+                      placeholder={tr("Opções separadas por vírgula")}
                       value={f.options?.join(",") || ""}
                       onChange={(e) =>
                         change("options", e.target.value.split(","))
@@ -1304,7 +1311,7 @@ function Editor({ ctx }) {
               }
             >
               <Plus />
-              Campo
+              {tr("Campo")}
             </button>
           </>
         )}
@@ -1312,7 +1319,7 @@ function Editor({ ctx }) {
           <>
             {select(
               "collection",
-              "Coleção",
+              tr("Coleção"),
               of("collection").filter((c) =>
                 ancestors(by(x.parent)).includes(by(c.parent)),
               ),
@@ -1320,21 +1327,21 @@ function Editor({ ctx }) {
             )}
             <div className="pair">
               <div className="field">
-                <span id="status-label">Status</span>
+                <span id="status-label">{tr("Status")}</span>
                 <StatusMenu
                   value={x.status}
-                  label="Status"
+                  label={tr("Status")}
                   onChange={(v) => update("status", v)}
                 />
               </div>
-              {put("owner", "Responsável")}
-              {put("due", "Prazo", "date", !!x.repeat)}
-              {put("follow", "Cobrar em", "date")}
+              {put("owner", tr("Responsável"))}
+              {put("due", tr("Prazo"), "date", !!x.repeat)}
+              {put("follow", tr("Cobrar em"), "date")}
             </div>
             <label>
-              Repetição
+              {tr("Repetição")}
               <select
-                aria-label="Repetição"
+                aria-label={tr("Repetição")}
                 value={x.repeat?.mode || ""}
                 onChange={(e) =>
                   update(
@@ -1350,16 +1357,16 @@ function Editor({ ctx }) {
                   )
                 }
               >
-                <option value="">Não repetir</option>
-                <option value="completion">Ao concluir</option>
-                <option value="calendar">No calendário</option>
+                <option value="">{tr("Não repetir")}</option>
+                <option value="completion">{tr("Ao concluir")}</option>
+                <option value="calendar">{tr("No calendário")}</option>
               </select>
             </label>
             {x.repeat && (
               <div className="repeatOptions">
                 <div className="pair">
                   <label>
-                    A cada
+                    {tr("A cada")}
                     <input
                       type="number"
                       min={1}
@@ -1377,9 +1384,9 @@ function Editor({ ctx }) {
                     />
                   </label>
                   <label>
-                    Unidade
+                    {tr("Unidade")}
                     <select
-                      aria-label="Unidade"
+                      aria-label={tr("Unidade")}
                       value={x.repeat.frequency}
                       onChange={(e) =>
                         update("repeat", {
@@ -1389,15 +1396,15 @@ function Editor({ ctx }) {
                         })
                       }
                     >
-                      <option value="daily">Dia(s)</option>
-                      <option value="weekly">Semana(s)</option>
-                      <option value="monthly">Mês(es)</option>
-                      <option value="yearly">Ano(s)</option>
+                      <option value="daily">{tr("Dia(s)")}</option>
+                      <option value="weekly">{tr("Semana(s)")}</option>
+                      <option value="monthly">{tr("Mês(es)")}</option>
+                      <option value="yearly">{tr("Ano(s)")}</option>
                     </select>
                   </label>
                 </div>
                 <label>
-                  Repetir até (opcional)
+                  {tr("Repetir até (opcional)")}
                   <input
                     type="date"
                     min={x.due || undefined}
@@ -1409,20 +1416,20 @@ function Editor({ ctx }) {
                 </label>
                 <small>
                   {!x.due
-                    ? "Escolha um prazo para iniciar a repetição."
+                    ? tr("Escolha um prazo para iniciar a repetição.")
                     : x.repeat.mode === "completion"
-                      ? "Quando você concluir esta ficha, a próxima será criada com base no prazo atual."
-                      : "O calendário mostra as próximas datas mesmo com esta ficha aberta. Cada previsão vira uma ficha no dia marcado."}
+                      ? tr("Quando você concluir esta ficha, a próxima será criada com base no prazo atual.")
+                      : tr("O calendário mostra as próximas datas mesmo com esta ficha aberta. Cada previsão vira uma ficha no dia marcado.")}
                 </small>
               </div>
             )}
-            {put("next", "Próxima ação")}
+            {put("next", tr("Próxima ação"))}
             <ChecklistEditor
               items={x.checklist || []}
               change={(v) => update("checklist", v)}
             />
             <Notes value={x.notes || ""} onChange={(v) => update("notes", v)} />
-            {check("inbox", "Manter na Entrada")}
+            {check("inbox", tr("Manter na Entrada"))}
             {col?.fields.map((f) => {
               const setValue = (v) => {
                 let extra = { ...x.extra, [f.name]: v };
@@ -1472,10 +1479,10 @@ function Editor({ ctx }) {
         )}
         {type === "block" && (
           <>
-            {select("parent", "Ficha", of("task"))}
+            {select("parent", tr("Ficha"), of("task"))}
             {["start", "end"].map((k, i) => (
               <label key={k}>
-                {i ? "Fim" : "Início"}
+                {i ? tr("Fim") : tr("Início")}
                 <input
                   type="datetime-local"
                   required
@@ -1490,32 +1497,32 @@ function Editor({ ctx }) {
         )}
         {type === "link" && (
           <>
-            {select("relation", "Relação", ["depende de", "gera", "substitui"])}
+            {select("relation", tr("Relação"), labelled(["depende de", "gera", "substitui"]))}
             {select(
               "target",
-              "Outra ficha",
+              tr("Outra ficha"),
               of("task").filter((t) => t.id !== x.parent),
             )}
           </>
         )}
         <div className="actions">
           <button className="primary" disabled={busy}>
-            {capture ? "Capturar" : "Salvar"}
+            {capture ? tr("Capturar") : tr("Salvar")}
           </button>
           {id && ["task", "link", "block"].includes(type) && (
             <button type="button" onClick={() => save(r, { archived: true })}>
-              Arquivar
+              {tr("Arquivar")}
             </button>
           )}
         </div>
       </form>
       {task && id && (
         <>
-          <h3>Planejamento e vínculos</h3>
+          <h3>{tr("Planejamento e vínculos")}</h3>
           <div className="actions">
             <button onClick={() => edit({ type: "block", parent: id })}>
               <Clock3 />
-              Agendar
+              {tr("Agendar")}
             </button>
             <button
               onClick={() =>
@@ -1523,7 +1530,7 @@ function Editor({ ctx }) {
               }
             >
               <Network />
-              Relacionar
+              {tr("Relacionar")}
             </button>
           </div>
           {of("block")
@@ -1537,19 +1544,19 @@ function Editor({ ctx }) {
             .filter((l) => l.parent === id || l.target === id)
             .map((l) => (
               <button className="line" key={l.id} onClick={() => edit(l)}>
-                {by(l.parent).title} {l.relation} {by(l.target).title}
+                {by(l.parent).title} {tr(l.relation)} {by(l.target).title}
               </button>
             ))}
-          <h3>Avanços</h3>
+          <h3>{tr("Avanços")}</h3>
           <Updates ctx={ctx} parent={id} />
-          <h3>Histórico</h3>
+          <h3>{tr("Histórico")}</h3>
           <Timeline ctx={ctx} item={id} />
         </>
       )}
     </>
   );
 }
-function Notes({ value, onChange, label = "Notas" }) {
+function Notes({ value, onChange, label = tr("Notas") }) {
   const [preview, setPreview] = state(false);
   return (
     <div className="field notes">
@@ -1557,13 +1564,13 @@ function Notes({ value, onChange, label = "Notas" }) {
         <span>{label}</span>
         <button type="button" className="ghostBtn" aria-pressed={preview} onClick={() => setPreview(!preview)}>
           {preview ? <PencilLine aria-hidden="true" /> : <Eye aria-hidden="true" />}
-          {preview ? "Editar" : "Visualizar"}
+          {preview ? tr("Editar") : tr("Visualizar")}
         </button>
       </div>
       {preview ? (
-        value.trim() ? <Markdown text={value} /> : <p className="hint">Nada escrito ainda.</p>
+        value.trim() ? <Markdown text={value} /> : <p className="hint">{tr("Nada escrito ainda.")}</p>
       ) : (
-        <textarea aria-label={label} value={value} onChange={(e) => onChange(e.target.value)} placeholder="Aceita Markdown: **negrito**, listas, [links](https://…)" />
+        <textarea aria-label={label} value={value} onChange={(e) => onChange(e.target.value)} placeholder={tr("Aceita Markdown: **negrito**, listas, [links](https://…)")} />
       )}
     </div>
   );
@@ -1597,12 +1604,12 @@ function Workspace({ ctx, mode }) {
       (a, b) =>
         String(val(a, cfg.sort) ?? "").localeCompare(
           String(val(b, cfg.sort) ?? ""),
-          "pt-BR",
+          collation,
           { numeric: true },
         ) * (cfg.desc ? -1 : 1),
     );
   const groups = Object.groupBy(filter, (r) =>
-    cfg.group ? String(val(r, cfg.group) || "Sem valor") : "",
+    cfg.group ? String(val(r, cfg.group) || tr("Sem valor")) : "",
   );
   const change = (k, v) => config({ ...cfg, [k]: v });
   const statuses = [...new Set([...status, ...items.map((r) => r.status)])];
@@ -1626,23 +1633,23 @@ function Workspace({ ctx, mode }) {
             <Markdown className="summary" text={root.summary} />
           ) : (
             <p className="summary hint">
-              Use <strong>Personalizar</strong> para escrever onde você parou, o objetivo e o que está combinado.
+              {tj("Use {action} para escrever onde você parou, o objetivo e o que está combinado.", { action: <strong>{tr("Personalizar")}</strong> })}
             </p>
           )}
-          <h2>Próximos passos</h2>
-          <List ctx={ctx} items={items.filter((r) => isOpen(r)).slice(0, 5)} empty="Nenhuma ficha aberta." />
-          <h2>Atividade recente</h2>
+          <h2>{tr("Próximos passos")}</h2>
+          <List ctx={ctx} items={items.filter((r) => isOpen(r)).slice(0, 5)} empty={tr("Nenhuma ficha aberta.")} />
+          <h2>{tr("Atividade recente")}</h2>
           <Timeline ctx={ctx} limit={5} />
           {root.type === "space" && (
             <a className="download" download="space.json" href={"/api/v1/export/" + root.id}>
               <Download aria-hidden="true" />
-              Exportar Space em JSON
+              {tr("Exportar Space em JSON")}
             </a>
           )}
         </div>
         {root.type === "project" && (
           <aside className="side-col">
-            <h2>Avanços do projeto</h2>
+            <h2>{tr("Avanços do projeto")}</h2>
             <Updates ctx={ctx} parent={root.id} limit={6} />
           </aside>
         )}
@@ -1653,34 +1660,34 @@ function Workspace({ ctx, mode }) {
   if (mode === "Histórico") return <Timeline ctx={ctx} />;
   if (mode === "Grafo")
     return root?.type === "project" ? (
-      <React.Suspense fallback={<div className="graph skeleton" aria-busy="true" aria-label="Carregando grafo" />}>
+      <React.Suspense fallback={<div className="graph skeleton" aria-busy="true" aria-label={tr("Carregando grafo")} />}>
         <Graph ctx={ctx} List={List} options={options} />
       </React.Suspense>
     ) : (
-      <p>Abra um projeto para explorar seu grafo.</p>
+      <p>{tr("Abra um projeto para explorar seu grafo.")}</p>
     );
   return (
     <>
       <div className="tools">
         <input
-          placeholder="Filtrar fichas"
-          aria-label="Filtrar fichas"
+          placeholder={tr("Filtrar fichas")}
+          aria-label={tr("Filtrar fichas")}
           value={cfg.filter}
           onChange={(e) => change("filter", e.target.value)}
         />
         <select
-          aria-label="Filtrar por status"
+          aria-label={tr("Filtrar por status")}
           value={cfg.status}
           onChange={(e) => change("status", e.target.value)}
         >
-          <option value="">Todos os status</option>
-          {options(statuses)}
+          <option value="">{tr("Todos os status")}</option>
+          {options(labelled(statuses))}
         </select>
         <details>
-          <summary>Opções da visão</summary>
+          <summary>{tr("Opções da visão")}</summary>
           <section className="popover">
-            {choose("sort", "Ordenar", cols)}
-            {choose("group", "Agrupar", { "": "Nenhum", ...cols })}
+            {choose("sort", tr("Ordenar"), cols)}
+            {choose("group", tr("Agrupar"), { "": tr("Nenhum"), ...cols })}
 
             <label className="inline">
               <input
@@ -1688,7 +1695,7 @@ function Workspace({ ctx, mode }) {
                 checked={cfg.desc}
                 onChange={() => change("desc", !cfg.desc)}
               />
-              Decrescente
+              {tr("Decrescente")}
             </label>
             {Object.keys(cols).map((k) => (
               <label key={k} className="inline">
@@ -1714,7 +1721,7 @@ function Workspace({ ctx, mode }) {
           <>
             <button
               onClick={() => {
-                const title = prompt("Nome da visualização");
+                const title = prompt(tr("Nome da visualização"));
                 if (title)
                   save(
                     { type: "view" },
@@ -1722,15 +1729,15 @@ function Workspace({ ctx, mode }) {
                   );
               }}
             >
-              Salvar visão
+              {tr("Salvar visão")}
             </button>
             <a className="download" href={"/api/v1/export/" + root.id} download="colecao.csv">
               <Download aria-hidden="true" />
-              Exportar CSV
+              {tr("Exportar CSV")}
             </a>
             <button onClick={() => ctx.show({ type: "import" })}>
               <Upload aria-hidden="true" />
-              Importar CSV
+              {tr("Importar CSV")}
             </button>
             {of("view")
               .filter((v) => v.parent === root.id)
@@ -1755,12 +1762,12 @@ function Workspace({ ctx, mode }) {
       ) : filter.length ? (
         Object.entries(groups).map(([name, data]) => (
           <section key={name}>
-            {name && <h3>{name}</h3>}
+            {name && <h3>{cfg.group === "status" ? tr(name) : name}</h3>}
             <Grid {...{ data, cols, val, ctx }} />
           </section>
         ))
       ) : (
-        <p className="empty">Nenhuma ficha nesta visão.</p>
+        <p className="empty">{tr("Nenhuma ficha nesta visão.")}</p>
       )}
     </>
   );
@@ -1798,7 +1805,7 @@ function Grid({ data, cols, val, ctx }) {
                         compact
                         value={v}
                         disabled={ctx.busy}
-                        label={"Status de " + row.original.title}
+                        label={tr("Status de {title}", { title: row.original.title })}
                         onChange={(status) =>
                           ctx.save(row.original, { status })
                         }
@@ -1815,8 +1822,8 @@ function Grid({ data, cols, val, ctx }) {
                               ? date(v)
                               : typeof v === "boolean"
                                 ? v
-                                  ? "Sim"
-                                  : "Não"
+                                  ? tr("Sim")
+                                  : tr("Não")
                                 : v || v === 0
                                   ? String(v)
                                   : "—"}
@@ -1848,17 +1855,17 @@ function Calendar({ ctx, items }) {
   return (
     <>
       <div className="actions">
-        <button onClick={() => set(plus(day, -7))}>← Anterior</button>
+        <button onClick={() => set(plus(day, -7))}>← {tr("Anterior")}</button>
         <input
-          aria-label="Ir para data"
+          aria-label={tr("Ir para data")}
           type="date"
           value={day}
           onChange={(e) => e.target.value && set(e.target.value)}
         />
-        <button onClick={() => set(plus(day, 7))}>Próxima →</button>
+        <button onClick={() => set(plus(day, 7))}>{tr("Próxima")} →</button>
       </div>
       {predictions.error && (
-        <p role="alert">Não foi possível carregar as recorrências.</p>
+        <p role="alert">{tr("Não foi possível carregar as recorrências.")}</p>
       )}
       {Array.from({ length: 7 }, (_, i) => plus(start, i)).map((d) => (
         <div key={d} className="calendar">
@@ -1870,7 +1877,7 @@ function Calendar({ ctx, items }) {
               .filter((r) => r.due === d)
               .map((r) => (
                 <button key={r.id} onClick={() => ctx.edit(r)}>
-                  {r.repeat ? "Recorrente" : "Entrega"} · {r.title}
+                  {r.repeat ? tr("Recorrente") : tr("Entrega")} · {r.title}
                 </button>
               ))}
             <Predicted ctx={ctx} rows={forecasts} day={d} />
@@ -1889,7 +1896,7 @@ function Calendar({ ctx, items }) {
           </div>
           <Button
             icon={Plus}
-            label="Agendar bloco"
+            label={tr("Agendar bloco")}
             disabled={!items.length}
             onClick={() =>
               ctx.add("block", {
@@ -1906,7 +1913,7 @@ function Calendar({ ctx, items }) {
 }
 function Timeline({ ctx, item = "", limit = Infinity }: any) {
   const [f, set] = state<any>({});
-  const filters = { client: "Cliente", name: "Agente", model: "Modelo" };
+  const filters = { client: tr("Cliente"), name: tr("Agente"), model: tr("Modelo") };
   const lines = ctx.events
     .filter(
       (e) =>
@@ -1938,21 +1945,21 @@ function Timeline({ ctx, item = "", limit = Infinity }: any) {
               ])}
             </select>
           ))}
-          <select aria-label="Projeto" {...props("project")}>
-            <option value="">Projeto</option>
+          <select aria-label={tr("Projeto")} {...props("project")}>
+            <option value="">{tr("Projeto")}</option>
             {options(ctx.of("project"))}
           </select>
           <label>
-            De
+            {tr("De")}
             <input type="date" {...props("from")} />
           </label>
           <label>
-            Até
+            {tr("Até")}
             <input type="date" {...props("to")} />
           </label>
         </div>
       )}
-      {!lines.length && <Empty title="Nenhuma alteração registrada." />}
+      {!lines.length && <Empty title={tr("Nenhuma alteração registrada.")} />}
       {lines.map((e) => {
         const a = e.approval?.suggested || e.actor,
           b = e.before,
@@ -1964,7 +1971,7 @@ function Timeline({ ctx, item = "", limit = Infinity }: any) {
               <strong>{a.name}</strong>
               {[
                 a.client,
-                agent && (a.model ? a.model + (a.modelVersion ? " " + a.modelVersion : "") + " (declarado)" : "modelo não informado"),
+                agent && (a.model ? a.model + (a.modelVersion ? " " + a.modelVersion : "") + " " + tr("(declarado)") : tr("modelo não informado")),
                 ctx.by(e.project)?.title,
                 when(e.time),
               ]
@@ -1973,17 +1980,17 @@ function Timeline({ ctx, item = "", limit = Infinity }: any) {
             </small>
             <div>
               {e.approval?.suggested ? (
-                <span className="tag">Sugeriu · {e.approval.by?.name || runtime.owner} aprovou</span>
+                <span className="tag">{tr("Sugeriu · {owner} aprovou", { owner: e.approval.by?.name || runtime.owner })}</span>
               ) : agent && e.action !== "sugeriu" ? (
-                <span className="tag direct">Alterou diretamente</span>
+                <span className="tag direct">{tr("Alterou diretamente")}</span>
               ) : null}
               {x?.type === "update"
-                ? "Registrou avanço em “" + (ctx.by(x.parent)?.title || "ficha") + "”"
+                ? tr("Registrou avanço em “{title}”", { title: ctx.by(x.parent)?.title || tr("ficha") })
                 : e.action === "importou"
-                  ? "Importou " + e.count + " fichas em “" + e.name + "”"
+                  ? tr("Importou {n} ficha em “{name}”|Importou {n} fichas em “{name}”", { n: e.count, name: e.name })
                   : b && x && x.status !== b.status
-                    ? "Moveu “" + x.title + "” de " + b.status + " para " + x.status
-                    : e.action +
+                    ? tr("Moveu “{title}” de {from} para {to}", { title: x.title, from: tr(b.status), to: tr(x.status) })
+                    : tr(e.action) +
                       " " +
                       (x?.title ||
                         e.change?.data.title ||
@@ -1994,7 +2001,7 @@ function Timeline({ ctx, item = "", limit = Infinity }: any) {
             {x?.type === "update" && <Markdown className="quote" text={x.text} />}
             {e.fields && (
               <details>
-                <summary>Alterações</summary>
+                <summary>{tr("Alterações")}</summary>
                 {e.fields.map((k) => (
                   <p key={k}>
                     {fixed[k] || k} · {JSON.stringify(b?.[k]) || "—"} →{" "}
@@ -2002,7 +2009,7 @@ function Timeline({ ctx, item = "", limit = Infinity }: any) {
                   </p>
                 ))}
                 <button onClick={() => ctx.send("undo/" + e.seq)}>
-                  Desfazer
+                  {tr("Desfazer")}
                 </button>
               </details>
             )}
@@ -2017,7 +2024,7 @@ function Suggestions({ ctx, pending }) {
     pending.map((p) => (
       <section className="event" key={p.id}>
         <small>
-          {p.actor.name} · {p.actor.client} · {p.actor.model || "não informado"}{" "}
+          {p.actor.name} · {p.actor.client} · {p.actor.model || tr("não informado")}{" "}
           · {when(p.time)}
         </small>
         <h3>
@@ -2035,13 +2042,13 @@ function Suggestions({ ctx, pending }) {
                 <dt>
                   {fixed[key] ||
                     {
-                      notes: "Notas",
-                      parent: "Local",
-                      collection: "Coleção",
-                      extra: "Campos",
-                      relation: "Relação",
-                      target: "Destino",
-                      inbox: "Entrada",
+                      notes: tr("Notas"),
+                      parent: tr("Local"),
+                      collection: tr("Coleção"),
+                      extra: tr("Campos"),
+                      relation: tr("Relação"),
+                      target: tr("Destino"),
+                      inbox: tr("Entrada"),
                     }[key] ||
                     key}
                 </dt>
@@ -2058,19 +2065,19 @@ function Suggestions({ ctx, pending }) {
             className="primary"
             onClick={() => ctx.send("decision/" + p.id, { approve: true })}
           >
-            Aprovar
+            {tr("Aprovar")}
           </button>
           <button
             onClick={() => ctx.send("decision/" + p.id, { approve: false })}
           >
-            Rejeitar
+            {tr("Rejeitar")}
           </button>
         </div>
       </section>
     ))
   ) : (
-    <Empty title="Nenhuma sugestão pendente.">
-      Quando um agente propuser uma mudança, ela aparece aqui para você aprovar ou rejeitar.
+    <Empty title={tr("Nenhuma sugestão pendente.")}>
+      {tr("Quando um agente propuser uma mudança, ela aparece aqui para você aprovar ou rejeitar.")}
     </Empty>
   );
 }
@@ -2078,7 +2085,7 @@ function Agents({ ctx, agents }) {
   const [token, set] = state("");
   return (
     <>
-      <h2>Acesso dos agentes</h2>
+      <h2>{tr("Acesso dos agentes")}</h2>
       {agents.map((a) => (
         <div className="line" key={a.id}>
           <div>
@@ -2090,15 +2097,15 @@ function Agents({ ctx, agents }) {
             </small>
           </div>
           {a.revoked ? (
-            "Revogado"
+            tr("Revogado")
           ) : (
             <button onClick={() => ctx.send("agents/" + a.id + "/revoke")}>
-              Revogar
+              {tr("Revogar")}
             </button>
           )}
         </div>
       ))}
-      <h2>Novo agente</h2>
+      <h2>{tr("Novo agente")}</h2>
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -2114,7 +2121,7 @@ function Agents({ ctx, agents }) {
         }}
       >
         <label>
-          Nome
+          {tr("Nome")}
           <input required name="name" />
         </label>
         {ctx
@@ -2124,31 +2131,28 @@ function Agents({ ctx, agents }) {
             <label key={r.id}>
               {r.title}
               <select name={r.id}>
-                <option value="">Sem acesso</option>
-                <option value="read">Leitura</option>
-                <option value="read,log">Leitura e registro de avanços</option>
-                <option value="read,suggest">Leitura e sugestões</option>
-                <option value="read,suggest,log">Leitura, sugestões e avanços</option>
-                <option value="read,suggest,log,write">
-                  Incluir escrita direta
-                </option>
+                <option value="">{tr("Sem acesso")}</option>
+                <option value="read">{tr("Leitura")}</option>
+                <option value="read,log">{tr("Leitura e registro de avanços")}</option>
+                <option value="read,suggest">{tr("Leitura e sugestões")}</option>
+                <option value="read,suggest,log">{tr("Leitura, sugestões e avanços")}</option>
+                <option value="read,suggest,log,write">{tr("Incluir escrita direta")}</option>
               </select>
             </label>
           ))}
         <p className="hint">
-          Projetos privados e seus descendentes ficam excluídos. Sugestões esperam sua aprovação; avanços são
-          anotações que o agente só acrescenta, sem poder editar a ficha.
+          {tr("Projetos privados e seus descendentes ficam excluídos. Sugestões esperam sua aprovação; avanços são anotações que o agente só acrescenta, sem poder editar a ficha.")}
         </p>
-        <button className="primary">Gerar token</button>
+        <button className="primary">{tr("Gerar token")}</button>
       </form>
       <Feeds ctx={ctx} />
       {token && (
         <Dialog close={() => set("")}>
-          <h2>Copie agora</h2>
-          <p>Este token só será exibido uma vez.</p>
+          <h2>{tr("Copie agora")}</h2>
+          <p>{tr("Este token só será exibido uma vez.")}</p>
           <textarea readOnly value={token} />
           <button onClick={() => navigator.clipboard.writeText(token)}>
-            Copiar
+            {tr("Copiar")}
           </button>
         </Dialog>
       )}

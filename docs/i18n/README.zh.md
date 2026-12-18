@@ -20,9 +20,8 @@
   <a href="README.la.md">Latine</a>
 </p>
 
-> 界面、CLI 提示信息和自然语言录入均为巴西葡萄牙语。API、OpenAPI 模式和代码标识符与语言无关。
 
-![今天，浅色主题](../screenshots/hoje-light-1366.png)
+![今天，浅色主题](../screenshots/zh/hoje-light-1366.png)
 
 ## 简介
 
@@ -66,11 +65,11 @@ Sapucahy 的优势：数据放在哪里、每个智能体能看什么做什么�
 
 | | |
 |---|---|
-| ![看板，深色主题](../screenshots/quadro-dark-1366.png) | ![依赖关系图](../screenshots/grafo-dark-1366.png) |
+| ![看板，深色主题](../screenshots/zh/quadro-dark-1366.png) | ![依赖关系图](../screenshots/zh/grafo-dark-1366.png) |
 | **看板**：支持鼠标和触控拖动；用键盘时，通过状态标签移动卡片 | **关系图**：分层布局（从先到后），带影响模式 |
-| ![打开的卡片](../screenshots/ficha-light-1366.png) | ![每周回顾](../screenshots/revisao-light-1366.png) |
+| ![打开的卡片](../screenshots/zh/ficha-light-1366.png) | ![每周回顾](../screenshots/zh/revisao-light-1366.png) |
 | **卡片**：清单、Markdown 笔记、进展记录和历史 | **每周回顾**：七个步骤的引导 |
-| ![自然语言录入](../screenshots/captura-light-1366.png) | <img src="../screenshots/hoje-dark-390.png" alt="手机上的今天视图，深色主题" width="260"> |
+| ![自然语言录入](../screenshots/zh/captura-light-1366.png) | <img src="../screenshots/zh/hoje-dark-390.png" alt="手机上的今天视图，深色主题" width="260"> |
 | **快速录入**：自然语言，识别结果可逐项删除 | **手机**，深色主题 |
 
 **组织方式。** Space（生活领域）包含项目和子项目。项目包含卡片和集合。集合有自己的字段（文本、数字、选项、日期、URL、复选框），以及表格、看板和日历视图。卡片有状态、负责人、截止日期、跟进日期、下一步行动、清单、Markdown 笔记和“今日优先”标记。
@@ -78,10 +77,25 @@ Sapucahy 的优势：数据放在哪里、每个智能体能看什么做什么�
 **自然语言录入**，不需要 AI，可在浏览器中（按 `C`）和 CLI 中使用：
 
 ```
-Revisar contrato sexta #Atlas @Bruno ! +pedir minuta
+明天 审查合同 #Atlas @Bruno ! +索取草稿
 ```
 
-会生成卡片“Revisar contrato”（审阅合同），截止日期为下周五，属于 Atlas 项目，负责人 Bruno，列为今日优先，下一步行动为“pedir minuta”（索要草稿）。解析器理解葡萄牙语日期：hoje、amanhã、depois de amanhã、星期几、“dia 20”、20/12、ISO 日期、“em 3 dias”、“daqui a 2 semanas”、“próxima semana”和“fim do mês”。保存前，每个识别出的部分都会显示为可删除的标签。
+会生成卡片“审查合同”，截止日期为明天，属于 Atlas 项目，负责人 Bruno，列为今日优先，下一步为“索取草稿”。中文解析器能识别今天、明天、后天、星期几（“周五”“下周五”）、“20号”、12/20、ISO 日期、“3天后”“2周后”“下周”和“月底”。保存前，每个识别出的部分都会显示为可删除的标签。
+
+**语言。** 界面提供葡萄牙语、英语、西班牙语、法语、意大利语、拉丁语、俄语和中文。语言选择器位于侧边栏底部和登录页；命令面板（`⌘K`）也能切换语言，选择保存在浏览器中。日期、复数和星期名称随语言变化，录入也按所选语言识别日期：
+
+| 语言 | 录入能识别的日期 |
+|---|---|
+| Português | `amanhã`, `sexta`, `dia 20`, `em 3 dias`, `fim do mês` |
+| English | `tomorrow`, `next friday`, `in 3 days`, `on the 20th`, `12/20` |
+| Español | `mañana`, `pasado mañana`, `el viernes`, `en 3 días`, `el día 20` |
+| Français | `demain`, `après-demain`, `vendredi prochain`, `dans 3 jours`, `le 20` |
+| Italiano | `domani`, `dopodomani`, `venerdì`, `tra 3 giorni`, `entro fine mese` |
+| Latina | `cras`, `perendie`, `die Veneris`, `post 3 dies` |
+| Русский | `завтра`, `в пятницу`, `через 3 дня`, `20 числа` |
+| 中文 | `明天`, `周五`, `3天后`, `12月25日` |
+
+切换语言不会改动数据库：状态、页面名称和视图块名称都以葡萄牙语存储，只改变显示。API、CLI 和 skill 以葡萄牙语回复。在 CLI 中，`--lang zh`（或 `sapucahy config set lang zh`）让录入按另一种语言识别日期。
 
 **每周回顾。** 分步骤的页面：清空收件箱、没有下一步行动的项目、N 天未更新的卡片、逾期的跟进、逾期的截止日期、未来 7 天，以及阻塞项及其在关系图中拖住的全部内容。完成回顾会写入历史记录。
 
@@ -175,6 +189,8 @@ DATA=data-demo npm start       # http://127.0.0.1:3111
 
 `npm test` 运行单元测试和集成测试（vitest）。`npm run e2e` 启动临时服务器，载入演示数据，用 Playwright 在 Chromium 中走遍界面，覆盖浅色和深色主题、1366 和 390 像素宽度，并用 axe 检查。e2e 需要打包好的 CLI（`ops/package.sh`）；设置 `CHROMIUM_PATH` 可使用系统自带的 Chromium。
 
+`npm run seed:demo -- data-demo zh` 用另一种语言生成演示数据，`npm run screenshots` 会在 `docs/screenshots/<语言>/` 中重新生成本 README 的八种语言截图。
+
 ## 配置
 
 | 变量 | 默认值 | 用途 |
@@ -233,6 +249,7 @@ sapucahy next --project ID         按截止日期排列的下一步行动
 sapucahy review                    每周回顾
 sapucahy context --project ID      继续一个项目
 sapucahy capture "文本"            自然语言录入（--raw 关闭解析）
+sapucahy capture "文本" --lang zh   用另一种语言识别日期（或 config set lang）
 sapucahy log ID "文本"             记录进展
 sapucahy done ID                   提议完成（--direct 直接应用）
 sapucahy tasks list --status "Bloqueado"

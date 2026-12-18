@@ -89,3 +89,28 @@ test("CSV com aspas, ponto e vírgula e BOM", () => {
   expect(toFieldValue({ type: "seleção", options: ["Front", "Back"] }, "back")).toBe("Back");
   expect(toFieldValue({ type: "URL" }, "javascript:alert(1)")).toBeUndefined();
 });
+
+test("datas nas outras línguas da interface", () => {
+  const d = (lang, text) => parseCapture(text, { today, lang, projects }).due;
+  const cases = {
+    en: [["Call tomorrow", "2026-12-18"], ["Exam 01/05", "2027-01-05"], ["Plan next week", "2026-12-21"], ["Ship in 2 weeks", "2026-12-31"], ["Pay on the 20th", "2026-12-20"]],
+    es: [["Llamar pasado mañana", "2026-12-19"], ["Pagar el viernes", "2026-12-18"], ["Entregar en 3 días", "2026-12-20"], ["Examen 05/01", "2027-01-05"]],
+    fr: [["Appeler après-demain", "2026-12-19"], ["Rendre vendredi prochain", "2026-12-18"], ["Relire dans 3 jours", "2026-12-20"], ["Payer le 20", "2026-12-20"]],
+    it: [["Chiamare dopodomani", "2026-12-19"], ["Consegnare venerdì", "2026-12-18"], ["Rivedere tra 3 giorni", "2026-12-20"], ["Chiudere entro fine mese", "2026-12-31"]],
+    la: [["Scribere cras", "2026-12-18"], ["Legere die Veneris", "2026-12-18"], ["Redire post 3 dies", "2026-12-20"], ["Solvere perendie", "2026-12-19"]],
+    ru: [["Позвонить завтра", "2026-12-18"], ["Сдать в пятницу", "2026-12-18"], ["Проверить через 3 дня", "2026-12-20"], ["Оплатить 20 числа", "2026-12-20"]],
+    zh: [["明天 打电话", "2026-12-18"], ["周五 交报告", "2026-12-18"], ["3天后 复查", "2026-12-20"], ["12月25日 聚会", "2026-12-25"]],
+  };
+  for (const [lang, list] of Object.entries(cases))
+    for (const [text, expected] of list) expect(d(lang, text), lang + ": " + text).toBe(expected);
+  expect(parseCapture("Review contract tomorrow #Orion @Bruno ! +ask for a draft", { today, lang: "en", projects })).toMatchObject({
+    title: "Review contract",
+    due: "2026-12-18",
+    project: { id: "p1" },
+    owner: "Bruno",
+    priority: true,
+    next: "ask for a draft",
+  });
+  expect(d("en", "Ligar amanhã")).toBeUndefined();
+  expect(describeDay("2026-12-18", today, "fr")).toBe("demain");
+});

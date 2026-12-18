@@ -5,6 +5,7 @@ import { flushSync } from "react-dom";
 import { QueryClient, useQuery } from "@tanstack/react-query";
 import { X } from "lucide-react";
 import statusList from "./statuses.json";
+import { tr, formatIn } from "./i18n";
 
 export type Row = { id: string; type: string; [k: string]: any };
 export const status: string[] = statusList;
@@ -41,7 +42,7 @@ export async function request(route, data?: any) {
   const body = await res.json();
   if (!res.ok) {
     if (res.status === 401) qc.invalidateQueries({ queryKey: ["session"] });
-    throw Error(body.error);
+    throw Error(tr(String(body.error ?? "")));
   }
   return body;
 }
@@ -57,7 +58,7 @@ export function useData(path, enabled = true) {
 export const when = (
   dt,
   format: any = { dateStyle: "short", timeStyle: "short" },
-) => new Date(dt).toLocaleString("pt-BR", { timeZone: runtime.tz, ...format });
+) => formatIn(new Date(dt), { timeZone: runtime.tz, ...format });
 export const local = (d = new Date()) =>
   d
     .toLocaleString("sv-SE", { timeZone: runtime.tz })
@@ -117,7 +118,7 @@ export function Dialog({ children, close, side = false, wide = false }: any) {
       }}
     >
       <section>
-        <Button icon={X} label="Fechar" className="close" onClick={close} />
+        <Button icon={X} label={tr("Fechar")} className="close" onClick={close} />
         {children}
       </section>
     </dialog>

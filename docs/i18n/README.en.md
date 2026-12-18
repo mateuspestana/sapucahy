@@ -20,9 +20,8 @@
   <a href="README.la.md">Latine</a>
 </p>
 
-> The interface, the CLI messages and the natural-language capture are in Brazilian Portuguese. The API, the OpenAPI schema and the code identifiers are language-neutral.
 
-![Today, light theme](../screenshots/hoje-light-1366.png)
+![Today, light theme](../screenshots/en/hoje-light-1366.png)
 
 ## What it is
 
@@ -66,11 +65,11 @@ Where Sapucahy wins: you decide where the data lives and what each agent can see
 
 | | |
 |---|---|
-| ![Board, dark theme](../screenshots/quadro-dark-1366.png) | ![Dependency graph](../screenshots/grafo-dark-1366.png) |
+| ![Board, dark theme](../screenshots/en/quadro-dark-1366.png) | ![Dependency graph](../screenshots/en/grafo-dark-1366.png) |
 | **Board** with mouse and touch dragging; from the keyboard, the status chip moves the card | **Graph** in layers (what comes first to what comes next), with impact mode |
-| ![Open card](../screenshots/ficha-light-1366.png) | ![Weekly review](../screenshots/revisao-light-1366.png) |
+| ![Open card](../screenshots/en/ficha-light-1366.png) | ![Weekly review](../screenshots/en/revisao-light-1366.png) |
 | **Card** with checklist, Markdown notes, progress log and history | **Weekly review** guided in seven steps |
-| ![Natural-language capture](../screenshots/captura-light-1366.png) | <img src="../screenshots/hoje-dark-390.png" alt="Today on a phone, dark theme" width="260"> |
+| ![Natural-language capture](../screenshots/en/captura-light-1366.png) | <img src="../screenshots/en/hoje-dark-390.png" alt="Today on a phone, dark theme" width="260"> |
 | **Capture** in natural language, with removable chips | **Phone**, dark theme |
 
 **Structure.** Spaces (areas of life) hold projects and subprojects. Projects hold cards and collections. A collection has its own fields (text, number, select, date, URL, checkbox) and table, board and calendar views. Cards have status, owner, due date, follow-up date, next action, checklist, Markdown notes and a "priority for today" flag.
@@ -78,10 +77,25 @@ Where Sapucahy wins: you decide where the data lives and what each agent can see
 **Natural-language capture**, no AI involved, in the browser (key `C`) and in the CLI:
 
 ```
-Revisar contrato sexta #Atlas @Bruno ! +pedir minuta
+Review contract tomorrow #Atlas @Bruno ! +ask for a draft
 ```
 
-becomes the card "Revisar contrato" (review contract), due next Friday, in project Atlas, owned by Bruno, a priority for today, with next action "pedir minuta" (ask for the draft). The parser understands Portuguese dates: hoje, amanhã, depois de amanhã, weekdays, "dia 20", 20/12, ISO dates, "em 3 dias", "daqui a 2 semanas", "próxima semana" and "fim do mês". Before saving, each recognized piece shows up as a chip you can discard.
+becomes the card "Review contract", due tomorrow, in project Atlas, owned by Bruno, a priority for today, with next action "ask for a draft". In English the parser understands today, tomorrow, the day after tomorrow, weekdays ("friday", "next friday"), "the 20th", 12/20 (month first), ISO dates, "in 3 days", "in 2 weeks", "next week" and "end of month". Before saving, each recognized piece shows up as a chip you can discard.
+
+**Languages.** The interface is available in Portuguese, English, Spanish, French, Italian, Latin, Russian and Chinese. The picker sits at the bottom of the sidebar and on the sign-in screen; the palette (`⌘K`) can switch the language too, and the choice is saved in the browser. Dates, plurals and weekday names follow the language, and the capture reads dates in the chosen language:
+
+| Language | Dates the capture understands |
+|---|---|
+| Português | `amanhã`, `sexta`, `dia 20`, `em 3 dias`, `fim do mês` |
+| English | `tomorrow`, `next friday`, `in 3 days`, `on the 20th`, `12/20` |
+| Español | `mañana`, `pasado mañana`, `el viernes`, `en 3 días`, `el día 20` |
+| Français | `demain`, `après-demain`, `vendredi prochain`, `dans 3 jours`, `le 20` |
+| Italiano | `domani`, `dopodomani`, `venerdì`, `tra 3 giorni`, `entro fine mese` |
+| Latina | `cras`, `perendie`, `die Veneris`, `post 3 dies` |
+| Русский | `завтра`, `в пятницу`, `через 3 дня`, `20 числа` |
+| 中文 | `明天`, `周五`, `3天后`, `12月25日` |
+
+Switching languages leaves the database alone: statuses, screen names and block names are stored in Portuguese and only their display changes. The API, the CLI and the skill answer in Portuguese. In the CLI, `--lang en` (or `sapucahy config set lang en`) makes the capture read dates in another language.
 
 **Weekly review.** A step-by-step screen: empty the Inbox, projects without a next action, cards untouched for N days, overdue follow-ups, overdue deadlines, the next 7 days and blockers with everything each one holds up in the graph. Finishing the review is recorded in the history.
 
@@ -175,6 +189,8 @@ DATA=data-demo npm start       # http://127.0.0.1:3111
 
 `npm test` runs unit and integration tests (vitest). `npm run e2e` starts a temporary server, loads the demo data and walks through the interface in Chromium with Playwright, in light and dark themes, at 1366 and 390 px, checking with axe. The e2e needs the packaged CLI (`ops/package.sh`); set `CHROMIUM_PATH` to use a system Chromium.
 
+`npm run seed:demo -- data-demo en` builds the demo in another language, and `npm run screenshots` regenerates this README's screenshots in all eight languages under `docs/screenshots/<language>/`.
+
 ## Configuration
 
 | Variable | Default | Purpose |
@@ -233,6 +249,7 @@ sapucahy next --project ID         next actions by due date
 sapucahy review                    weekly review
 sapucahy context --project ID      resume a project
 sapucahy capture "TEXT"            natural-language capture (--raw disables parsing)
+sapucahy capture "TEXT" --lang en   dates in another language (or config set lang)
 sapucahy log ID "TEXT"             record a progress update
 sapucahy done ID                   propose completion (--direct applies)
 sapucahy tasks list --status "Bloqueado"

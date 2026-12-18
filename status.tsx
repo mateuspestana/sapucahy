@@ -3,6 +3,7 @@
 import React, { useId, useLayoutEffect, useRef } from "react";
 import { ChevronDown, Check } from "lucide-react";
 import { status, statusKey } from "./lib";
+import { tr } from "./i18n";
 
 export function StatusDot({ value }) {
   return <i className={"dot st-" + statusKey(value)} aria-hidden="true" />;
@@ -62,7 +63,7 @@ export function StatusMenu({
         ref={button}
         type="button"
         className={"chip st-" + statusKey(value) + (compact ? " compact" : "")}
-        aria-label={label + ": " + value}
+        aria-label={label + ": " + tr(value)}
         aria-haspopup="menu"
         disabled={disabled}
         {...({ popovertarget: "status-" + id } as any)}
@@ -70,7 +71,7 @@ export function StatusMenu({
         onPointerDown={(e) => e.stopPropagation()}
       >
         <StatusDot value={value} />
-        <span>{value}</span>
+        <span>{tr(value)}</span>
         <ChevronDown aria-hidden="true" />
       </button>
       <div
@@ -92,7 +93,7 @@ export function StatusMenu({
             onClick={() => choose(s)}
           >
             <StatusDot value={s} />
-            {s}
+            {tr(s)}
             {s === value && <Check className="tick" aria-hidden="true" />}
           </button>
         ))}

@@ -1,13 +1,20 @@
 #!/usr/bin/env node
 // Cria uma base de demonstração com dados fictícios.
-// Uso: npm run seed:demo -- [PASTA]   (padrão: data-demo)
+// Uso: npm run seed:demo -- [PASTA] [LÍNGUA]   (padrão: data-demo pt)
+// LÍNGUA: pt, en, es, fr, it, la, ru ou zh (textos da demonstração).
 // Depois: DATA=PASTA npm start  e entre com a senha impressa.
 import { existsSync } from "node:fs";
 import { randomBytes } from "node:crypto";
 import { create } from "../server.mjs";
 import { seedDemo } from "../demo.mjs";
+import { CODES } from "../locale.mjs";
 
 const dir = process.argv[2] || "data-demo";
+const lang = process.argv[3] || "pt";
+if (!CODES.includes(lang)) {
+  console.error("Língua inválida. Use: " + CODES.join(", "));
+  process.exit(1);
+}
 if (existsSync(dir + "/planner.sqlite")) {
   console.error(`${dir} já tem uma base. Escolha outra pasta.`);
   process.exit(1);
@@ -33,7 +40,7 @@ async function post(route, body, token) {
   return out;
 }
 await post("login", { code, password });
-const demo = await seedDemo(post);
+const demo = await seedDemo(post, lang);
 s.db.close();
 console.log(`Base de demonstração criada em ${dir}.
 Senha do dono: ${password}

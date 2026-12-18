@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { Bot, PenLine } from "lucide-react";
 import { when, runtime } from "./lib";
 import { Markdown } from "./markdown";
+import { tr } from "./i18n";
 
 export function Updates({ ctx, parent, limit = Infinity }: any) {
   const [text, setText] = useState("");
@@ -13,7 +14,7 @@ export function Updates({ ctx, parent, limit = Infinity }: any) {
     .sort((a, b) => b.updated.localeCompare(a.updated))
     .slice(0, limit);
   return (
-    <section className="updates" aria-label="Atualizações">
+    <section className="updates" aria-label={tr("Avanços")}>
       <form
         className="logForm"
         onSubmit={(e) => {
@@ -23,11 +24,11 @@ export function Updates({ ctx, parent, limit = Infinity }: any) {
         }}
       >
         <label>
-          Registrar avanço
+          {tr("Registrar avanço")}
           <textarea
             value={text}
             maxLength={12000}
-            placeholder="O que andou, o que travou, o que vem depois. Aceita Markdown."
+            placeholder={tr("O que andou, o que travou, o que vem depois. Aceita Markdown.")}
             onChange={(e) => setText(e.target.value)}
             onKeyDown={(e) => {
               if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
@@ -38,11 +39,11 @@ export function Updates({ ctx, parent, limit = Infinity }: any) {
           />
         </label>
         <button className="primary" disabled={ctx.busy || !text.trim()}>
-          Registrar
+          {tr("Registrar")}
         </button>
       </form>
       {entries.length === 0 ? (
-        <p className="hint">Nenhum avanço registrado ainda.</p>
+        <p className="hint">{tr("Nenhum avanço registrado ainda.")}</p>
       ) : (
         <ol className="log">
           {entries.map((u) => {
@@ -53,7 +54,7 @@ export function Updates({ ctx, parent, limit = Infinity }: any) {
                   {agent ? <Bot aria-hidden="true" /> : <PenLine aria-hidden="true" />}
                   <strong>{u.by?.name || runtime.owner}</strong>
                   <small>
-                    {[agent && u.by.client, agent && (u.by.model || "modelo não informado"), when(u.updated)]
+                    {[agent && u.by.client, agent && (u.by.model || tr("modelo não informado")), when(u.updated)]
                       .filter(Boolean)
                       .join(" · ")}
                   </small>

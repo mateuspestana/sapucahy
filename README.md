@@ -26,7 +26,7 @@
   <img alt="Node 26" src="https://img.shields.io/badge/node-26-266450">
 </p>
 
-![Hoje, no tema claro](docs/screenshots/hoje-light-1366.png)
+![Hoje, no tema claro](docs/screenshots/pt/hoje-light-1366.png)
 
 ## O que é
 
@@ -70,11 +70,11 @@ Onde o Sapucahy vence: você controla onde os dados moram e o que cada agente po
 
 | | |
 |---|---|
-| ![Quadro no tema escuro](docs/screenshots/quadro-dark-1366.png) | ![Grafo de dependências](docs/screenshots/grafo-dark-1366.png) |
+| ![Quadro no tema escuro](docs/screenshots/pt/quadro-dark-1366.png) | ![Grafo de dependências](docs/screenshots/pt/grafo-dark-1366.png) |
 | **Quadro** com arrastar por mouse ou toque; pelo teclado, o chip de status move a ficha | **Grafo** em camadas (do que vem antes para o que vem depois), com modo impacto |
-| ![Ficha aberta](docs/screenshots/ficha-light-1366.png) | ![Revisão semanal](docs/screenshots/revisao-light-1366.png) |
+| ![Ficha aberta](docs/screenshots/pt/ficha-light-1366.png) | ![Revisão semanal](docs/screenshots/pt/revisao-light-1366.png) |
 | **Ficha** com checklist, notas em Markdown, avanços e histórico | **Revisão semanal** guiada em sete etapas |
-| ![Captura em linguagem natural](docs/screenshots/captura-light-1366.png) | <img src="docs/screenshots/hoje-dark-390.png" alt="Hoje no celular, tema escuro" width="260"> |
+| ![Captura em linguagem natural](docs/screenshots/pt/captura-light-1366.png) | <img src="docs/screenshots/pt/hoje-dark-390.png" alt="Hoje no celular, tema escuro" width="260"> |
 | **Captura** em linguagem natural, com chips descartáveis | **Celular**, tema escuro |
 
 **Organização.** Spaces (áreas da vida) contêm projetos e subprojetos. Projetos contêm fichas e coleções. Uma coleção tem campos próprios (texto, número, seleção, data, URL, checkbox) e visões em tabela, quadro e calendário. Fichas têm status, responsável, prazo, data para cobrar retorno, próxima ação, checklist, notas em Markdown e prioridade do dia.
@@ -82,10 +82,25 @@ Onde o Sapucahy vence: você controla onde os dados moram e o que cada agente po
 **Captura em linguagem natural**, sem IA, no navegador (tecla `C`) e na CLI:
 
 ```
-Revisar contrato sexta #Atlas @Bruno ! +pedir minuta
+Revisar contrato amanhã #Atlas @Bruno ! +pedir minuta
 ```
 
-vira a ficha "Revisar contrato", com prazo na próxima sexta, no projeto Atlas, responsável Bruno, prioridade de hoje e próxima ação "pedir minuta". O parser entende hoje, amanhã, depois de amanhã, dias da semana, "dia 20", 20/12, datas ISO, "em 3 dias", "daqui a 2 semanas", "próxima semana" e "fim do mês". Antes de salvar, cada pedaço reconhecido aparece como um chip que você pode descartar.
+vira a ficha "Revisar contrato", com prazo amanhã, no projeto Atlas, responsável Bruno, prioridade de hoje e próxima ação "pedir minuta". Em português, o parser entende hoje, amanhã, depois de amanhã, dias da semana, "dia 20", 20/12, datas ISO, "em 3 dias", "daqui a 2 semanas", "próxima semana" e "fim do mês". Antes de salvar, cada pedaço reconhecido aparece como um chip que você pode descartar.
+
+**Idiomas.** A interface existe em português, inglês, espanhol, francês, italiano, latim, russo e chinês. O seletor fica no rodapé da barra lateral e na tela de entrada; a paleta (`⌘K`) também troca a língua, e a escolha fica salva no navegador. Datas, plurais e dias da semana acompanham a língua, e a captura lê datas na língua escolhida:
+
+| Língua | Datas que a captura entende |
+|---|---|
+| Português | `amanhã`, `sexta`, `dia 20`, `em 3 dias`, `fim do mês` |
+| English | `tomorrow`, `next friday`, `in 3 days`, `on the 20th`, `12/20` |
+| Español | `mañana`, `pasado mañana`, `el viernes`, `en 3 días`, `el día 20` |
+| Français | `demain`, `après-demain`, `vendredi prochain`, `dans 3 jours`, `le 20` |
+| Italiano | `domani`, `dopodomani`, `venerdì`, `tra 3 giorni`, `entro fine mese` |
+| Latina | `cras`, `perendie`, `die Veneris`, `post 3 dies` |
+| Русский | `завтра`, `в пятницу`, `через 3 дня`, `20 числа` |
+| 中文 | `明天`, `周五`, `3天后`, `12月25日` |
+
+Trocar de língua não mexe no banco: status, nomes de telas e de blocos ficam guardados em português e só a exibição muda. A API, a CLI e a skill respondem em português. Na CLI, `--lang en` (ou `sapucahy config set lang en`) faz a captura ler datas em outra língua.
 
 **Revisão semanal.** Uma tela em etapas: esvaziar a Entrada, projetos sem próxima ação, fichas paradas há mais de N dias, cobranças vencidas, prazos atrasados, próximos 7 dias e bloqueios com o que cada um segura no grafo. Concluir a revisão fica registrado no histórico.
 
@@ -179,6 +194,8 @@ DATA=data-demo npm start       # http://127.0.0.1:3111
 
 `npm test` roda os testes unitários e de integração (vitest). `npm run e2e` sobe um servidor temporário, popula os dados de demonstração e percorre a interface no Chromium com Playwright, nos temas claro e escuro, em 1366 e 390 px, com verificação do axe. O e2e precisa da CLI empacotada (`ops/package.sh`); defina `CHROMIUM_PATH` para usar um Chromium do sistema.
 
+`npm run seed:demo -- data-demo en` cria a demonstração em outra língua, e `npm run screenshots` refaz as capturas deste README nas oito línguas, em `docs/screenshots/<língua>/`.
+
 ## Configuração
 
 | Variável | Padrão | Para quê |
@@ -237,6 +254,7 @@ sapucahy next --project ID         próximas ações por prazo
 sapucahy review                    revisão semanal
 sapucahy context --project ID      retomar um projeto
 sapucahy capture "TEXTO"           captura em linguagem natural (--raw desliga)
+sapucahy capture "TEXTO" --lang en  datas em outra língua (ou config set lang)
 sapucahy log ID "TEXTO"            registrar avanço
 sapucahy done ID                   propor conclusão (--direct aplica)
 sapucahy tasks list --status "Bloqueado"

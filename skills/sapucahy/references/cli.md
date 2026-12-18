@@ -30,7 +30,7 @@ Sem opções, listagens saem em tabela legível. `--json` devolve JSON compacto 
 | `spaces/projects/collections/tasks/records list` | `--space ID`, `--project ID`, `--q texto`, `--status "Em revisão"` |
 | `context --project ID` | retomada de projeto |
 | `today`, `next [--project ID]`, `review [--stale 14]` | rotinas diárias e semanais |
-| `capture "TEXTO" [--project ID] [--raw]` | captura em linguagem natural |
+| `capture "TEXTO" [--project ID] [--lang CÓDIGO] [--raw]` | captura em linguagem natural |
 | `log ID "TEXTO"` | avanço em Markdown numa ficha ou projeto |
 | `done ID` | propõe (ou aplica com `--direct`) o status Concluído |
 | `create TIPO --data JSON` | task, project, collection, link, block ou update |
@@ -50,3 +50,4 @@ Datas de prazo usam AAAA-MM-DD no fuso do planner (o servidor informa em `whoami
 - Datas: hoje, amanhã, depois de amanhã, dias da semana ("sexta", "na próxima terça"), "dia 20", 20/12, 2027-01-15, "em 3 dias", "daqui a 2 semanas", "próxima semana", "fim do mês".
 - `#Projeto` ou `#"Nome com espaço"`, `@Pessoa` ou `@"Nome Sobrenome"`, `!` isolado para prioridade, `+` para a próxima ação (até o fim do texto).
 - `--raw` grava o texto literal, sem interpretar.
+- As datas são lidas em português por padrão. `--lang en|es|fr|it|la|ru|zh` (ou `sapucahy config set lang en`, ou `SAPUCAHY_LANG`) lê datas em outra língua: `tomorrow`, `mañana`, `demain`, `domani`, `cras`, `завтра`, `明天`.

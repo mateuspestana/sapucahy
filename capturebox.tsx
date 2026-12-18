@@ -3,9 +3,10 @@ import React, { useMemo, useState } from "react";
 import { CalendarDays, Folder, User, Star, ArrowRight, X } from "lucide-react";
 import { parseCapture, describeDay } from "./capture.mjs";
 import { today, options } from "./lib";
+import { tr, tj, lang } from "./i18n";
 
 const ICONS = { due: CalendarDays, project: Folder, owner: User, priority: Star, next: ArrowRight };
-const LABEL = { due: "Prazo", project: "Projeto", owner: "Responsável", priority: "Prioridade", next: "Próxima ação" };
+const LABEL = { due: tr("Prazo"), project: tr("Projeto"), owner: tr("Responsável"), priority: tr("Prioridade"), next: tr("Próxima ação") };
 
 export function CaptureBox({ ctx, parent: initial }: any) {
   const [text, setText] = useState("");
@@ -20,19 +21,19 @@ export function CaptureBox({ ctx, parent: initial }: any) {
       })),
     [ctx.projects],
   );
-  const parsed = parseCapture(text, { today: day, projects: places, ignore });
+  const parsed = parseCapture(text, { today: day, projects: places, ignore, lang });
   const target = parsed.project?.id || parent;
   const describe = (t) =>
     t.kind === "due"
-      ? describeDay(t.value, day)
+      ? describeDay(t.value, day, lang)
       : t.kind === "project"
         ? parsed.project
           ? parsed.project.path
           : parsed.candidates.length > 1
-            ? "ambíguo: " + parsed.candidates.map((c) => c.title).join(", ")
-            : "não encontrado"
+            ? tr("ambíguo: {list}", { list: parsed.candidates.map((c) => c.title).join(", ") })
+            : tr("não encontrado")
         : t.kind === "priority"
-          ? "hoje"
+          ? tr("hoje")
           : t.value;
   const submit = (e) => {
     e.preventDefault();
@@ -53,10 +54,10 @@ export function CaptureBox({ ctx, parent: initial }: any) {
   };
   return (
     <>
-      <h2>Capturar</h2>
+      <h2>{tr("Capturar")}</h2>
       <form onSubmit={submit} className="capture">
         <label>
-          O que precisa ser feito?
+          {tr("O que precisa ser feito?")}
           <input
             autoFocus
             name="title"
@@ -65,7 +66,7 @@ export function CaptureBox({ ctx, parent: initial }: any) {
             value={text}
             autoComplete="off"
             aria-describedby="capture-hint"
-            placeholder="Revisar contrato sexta #Projeto @Ana ! +pedir minuta"
+            placeholder={tr("Revisar contrato sexta #Projeto @Ana ! +pedir minuta")}
             onChange={(e) => {
               setText(e.target.value);
               if (!e.target.value) setIgnore([]);
@@ -73,11 +74,15 @@ export function CaptureBox({ ctx, parent: initial }: any) {
           />
         </label>
         <p id="capture-hint" className="hint">
-          Datas em português (amanhã, sexta, dia 20, 20/12, em 3 dias), <kbd>#</kbd> projeto,{" "}
-          <kbd>@</kbd> responsável, <kbd>!</kbd> prioridade de hoje, <kbd>+</kbd> próxima ação.
+          {tj("Datas como “amanhã”, “sexta”, “dia 20”, “20/12” ou “em 3 dias”; {hash} projeto, {at} responsável, {bang} prioridade de hoje, {plus} próxima ação.", {
+            hash: <kbd>#</kbd>,
+            at: <kbd>@</kbd>,
+            bang: <kbd>!</kbd>,
+            plus: <kbd>+</kbd>,
+          })}
         </p>
         {parsed.tokens.length > 0 && (
-          <ul className="chips" aria-label="Interpretação">
+          <ul className="chips" aria-label={tr("Interpretação")}>
             {parsed.tokens.map((t) => {
               const I = ICONS[t.kind];
               const bad = t.kind === "project" && !parsed.project;
@@ -89,8 +94,8 @@ export function CaptureBox({ ctx, parent: initial }: any) {
                   </span>
                   <button
                     type="button"
-                    aria-label={"Manter “" + t.text + "” no título"}
-                    title="Manter no título"
+                    aria-label={tr("Manter “{text}” no título", { text: t.text })}
+                    title={tr("Manter no título")}
                     onClick={() => setIgnore([...ignore, t.kind])}
                   >
                     <X aria-hidden="true" />
@@ -102,12 +107,12 @@ export function CaptureBox({ ctx, parent: initial }: any) {
         )}
         {parsed.title && text && parsed.title !== text.trim() && (
           <p className="preview">
-            <small>Título</small> {parsed.title}
+            <small>{tr("Título")}</small> {parsed.title}
           </p>
         )}
         {!parsed.project && (
           <label>
-            Local
+            {tr("Local")}
             <select value={parent} onChange={(e) => setParent(e.target.value)}>
               {options(places.map((p) => ({ id: p.id, title: p.path })))}
             </select>
@@ -115,9 +120,9 @@ export function CaptureBox({ ctx, parent: initial }: any) {
         )}
         <div className="actions">
           <button className="primary" disabled={ctx.busy || !parsed.title}>
-            Capturar
+            {tr("Capturar")}
           </button>
-          <small>A ficha entra na Entrada para você organizar depois.</small>
+          <small>{tr("A ficha entra na Entrada para você organizar depois.")}</small>
         </div>
       </form>
     </>

@@ -30,6 +30,7 @@
   "files": [
     "cli.mjs",
     "capture.mjs",
+    "locale.mjs",
     "skills/sapucahy"
   ],
   "scripts": {
@@ -39,6 +40,7 @@
     "test": "vitest run",
     "e2e": "node e2e.mjs",
     "seed:demo": "node ops/seed-demo.mjs",
+    "screenshots": "node ops/screenshots.mjs",
     "pack:cli": "ops/package.sh"
   },
   "dependencies": {

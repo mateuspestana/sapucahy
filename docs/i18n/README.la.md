@@ -20,9 +20,8 @@
   <b>Latine</b>
 </p>
 
-> Facies, nuntii CLI et captura sermone naturali lingua Lusitana Brasiliensi scripta sunt. API, schema OpenAPI et nomina in codice a lingua non pendent.
 
-![Hodie, specie clara](../screenshots/hoje-light-1366.png)
+![Hodie, specie clara](../screenshots/la/hoje-light-1366.png)
 
 ## Quid sit
 
@@ -66,11 +65,11 @@ Ubi Sapucahy praestat: tu decernis ubi data habitent et quid quisque agens vider
 
 | | |
 |---|---|
-| ![Tabula, specie obscura](../screenshots/quadro-dark-1366.png) | ![Graphum nexuum](../screenshots/grafo-dark-1366.png) |
+| ![Tabula, specie obscura](../screenshots/la/quadro-dark-1366.png) | ![Graphum nexuum](../screenshots/la/grafo-dark-1366.png) |
 | **Tabula** cum tractu per murem vel tactum; per claviaturam, nota status schedam movet | **Graphum** per gradus (ab eo quod prius est ad id quod sequitur), cum modo effectus |
-| ![Scheda aperta](../screenshots/ficha-light-1366.png) | ![Recognitio hebdomadalis](../screenshots/revisao-light-1366.png) |
+| ![Scheda aperta](../screenshots/la/ficha-light-1366.png) | ![Recognitio hebdomadalis](../screenshots/la/revisao-light-1366.png) |
 | **Scheda** cum indice rerum, notis Markdown, progressibus et historia | **Recognitio hebdomadalis** septem gradibus ducta |
-| ![Captura sermone naturali](../screenshots/captura-light-1366.png) | <img src="../screenshots/hoje-dark-390.png" alt="Hodie in telephono, specie obscura" width="260"> |
+| ![Captura sermone naturali](../screenshots/la/captura-light-1366.png) | <img src="../screenshots/la/hoje-dark-390.png" alt="Hodie in telephono, specie obscura" width="260"> |
 | **Captura** sermone naturali, cum notis delebilibus | **Telephonum**, species obscura |
 
 **Ordo.** Spatia (regiones vitae) incepta et sub-incepta continent. Incepta schedas et collectiones continent. Collectio campos proprios habet (textus, numerus, delectus, dies, URL, capsula) et aspectus tabulae, tabulae laboris et kalendarii. Schedae statum, curatorem, diem praestitutum, diem admonendi, actionem proximam, indicem rerum, notas Markdown et signum "hodie praecipuum" habent.
@@ -78,10 +77,25 @@ Ubi Sapucahy praestat: tu decernis ubi data habitent et quid quisque agens vider
 **Captura sermone naturali**, sine intellegentia artificiali, in navigatro (clavis `C`) et in CLI:
 
 ```
-Revisar contrato sexta #Atlas @Bruno ! +pedir minuta
+Pactum relegere cras #Atlas @Bruno ! +exemplar petere
 ```
 
-fit scheda "Revisar contrato" (pactum recognoscere), proxima feria sexta debita, in incepto Atlas, curatore Bruno, hodie praecipua, actione proxima "pedir minuta" (exemplar poscere). Interpres dies Lusitane scriptos intellegit: hoje, amanhã, depois de amanhã, dies hebdomadis, "dia 20", 20/12, dies ISO, "em 3 dias", "daqui a 2 semanas", "próxima semana" et "fim do mês". Antequam servatur, quaeque pars agnita ut nota apparet quam reicere potes.
+fit scheda "Pactum relegere", cras debita, in incepto Atlas, curatore Bruno, hodie praecipua, actione proxima "exemplar petere". Latine interpres intellegit hodie, cras, perendie, dies hebdomadis ("die Veneris"), "die 20", 20/12, dies ISO, "post 3 dies", "post 2 hebdomades", "hebdomade proxima" et "ad finem mensis". Antequam servatur, quaeque pars agnita ut nota apparet quam reicere potes.
+
+**Linguae.** Facies Lusitane, Anglice, Hispanice, Francogallice, Italice, Latine, Russice et Sinice legi potest. Delectus linguae in imo laterculo et in pagina ingressus est; tabula iussorum (`⌘K`) quoque linguam mutat, et electio in navigatro servatur. Dies, numeri plurales et nomina dierum linguam sequuntur, et captura dies in lingua electa legit:
+
+| Lingua | Dies quos captura intellegit |
+|---|---|
+| Português | `amanhã`, `sexta`, `dia 20`, `em 3 dias`, `fim do mês` |
+| English | `tomorrow`, `next friday`, `in 3 days`, `on the 20th`, `12/20` |
+| Español | `mañana`, `pasado mañana`, `el viernes`, `en 3 días`, `el día 20` |
+| Français | `demain`, `après-demain`, `vendredi prochain`, `dans 3 jours`, `le 20` |
+| Italiano | `domani`, `dopodomani`, `venerdì`, `tra 3 giorni`, `entro fine mese` |
+| Latina | `cras`, `perendie`, `die Veneris`, `post 3 dies` |
+| Русский | `завтра`, `в пятницу`, `через 3 дня`, `20 числа` |
+| 中文 | `明天`, `周五`, `3天后`, `12月25日` |
+
+Mutata lingua, datorum repositorium non tangitur: status, nomina paginarum et partium Lusitane servantur, et sola species mutatur. API, CLI et skill Lusitane respondent. In CLI, `--lang la` (vel `sapucahy config set lang la`) capturam dies alia lingua legere facit.
 
 **Recognitio hebdomadalis.** Pagina per gradus: Receptaculum vacuare, incepta sine actione proxima, schedae per N dies immotae, admonitiones praeteritae, dies praestituti praeteriti, septem dies proximi, et impedimenta cum omnibus quae quodque in grapho retinet. Recognitio perfecta in historia notatur.
 
@@ -175,6 +189,8 @@ DATA=data-demo npm start       # http://127.0.0.1:3111
 
 `npm test` probationes singulares et integrationis (vitest) currit. `npm run e2e` servitorem temporarium excitat, data demonstrationis onerat et faciem in Chromium per Playwright percurrit, specie clara et obscura, in 1366 et 390 punctis, cum axe. Probatio e2e CLI involutam requirit (`ops/package.sh`); `CHROMIUM_PATH` statue ut Chromium systematis adhibeas.
 
+`npm run seed:demo -- data-demo la` demonstrationem alia lingua creat, et `npm run screenshots` imagines huius README in octo linguis renovat, in `docs/screenshots/<lingua>/`.
+
 ## Configuratio
 
 | Variabilis | Ex more | Ad quid |
@@ -233,6 +249,7 @@ sapucahy next --project ID         actiones proximae secundum diem
 sapucahy review                    recognitio hebdomadalis
 sapucahy context --project ID      inceptum resumere
 sapucahy capture "TEXTUS"          captura sermone naturali (--raw interpretationem tollit)
+sapucahy capture "TEXTUS" --lang la dies alia lingua (vel config set lang)
 sapucahy log ID "TEXTUS"           progressum notare
 sapucahy done ID                   perfectionem proponere (--direct adhibet)
 sapucahy tasks list --status "Bloqueado"

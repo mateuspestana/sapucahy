@@ -4,6 +4,7 @@ import React, { useRef, useState } from "react";
 import { Plus } from "lucide-react";
 import { status, statusKey, date, initials } from "./lib";
 import { StatusMenu, StatusDot } from "./status";
+import { tr } from "./i18n";
 
 type Drag = { id: string; x: number; y: number; w: number; dx: number; dy: number; over?: string };
 
@@ -67,7 +68,7 @@ export function Board({ ctx, items, statuses, InlineChecks }) {
       {t.next && <p>{t.next}</p>}
       <InlineChecks task={t} ctx={ctx} />
       <div className="cardMeta">
-        <StatusMenu compact label={"Status de " + t.title} value={t.status} disabled={ctx.busy} onChange={(s) => save(t, { status: s })} />
+        <StatusMenu compact label={tr("Status de {title}", { title: t.title })} value={t.status} disabled={ctx.busy} onChange={(s) => save(t, { status: s })} />
         {t.due && <span className={"due" + (t.due < ctx.day ? " late" : "")}>{date(t.due)}</span>}
         {t.owner ? (
           <span className="who" title={t.owner}>
@@ -87,10 +88,10 @@ export function Board({ ctx, items, statuses, InlineChecks }) {
         .map((st) => {
           const list = items.filter((t) => t.status === st);
           return (
-            <section key={st} data-column={st} className={drag?.over === st && drag.over !== by(drag.id)?.status ? "target" : ""} aria-label={st}>
+            <section key={st} data-column={st} className={drag?.over === st && drag.over !== by(drag.id)?.status ? "target" : ""} aria-label={tr(st)}>
               <h2>
                 <StatusDot value={st} />
-                {st}
+                {tr(st)}
                 <small>{list.length}</small>
               </h2>
               {list.map((t) => card(t))}
@@ -104,7 +105,7 @@ export function Board({ ctx, items, statuses, InlineChecks }) {
                 }
               >
                 <Plus aria-hidden="true" />
-                Ficha
+                {tr("Ficha")}
               </button>
             </section>
           );

@@ -13,7 +13,7 @@ import { homedir } from "node:os";
 import { parseArgs } from "node:util";
 import { randomUUID } from "node:crypto";
 import { fileURLToPath } from "node:url";
-import { parseCapture } from "./capture.mjs";
+import { parseCapture, CAPTURE_LANGS } from "./capture.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const VERSION = JSON.parse(readFileSync(join(here, "package.json"), "utf8")).version;
@@ -27,7 +27,7 @@ const flags = {
   due: "string", next: "string", "record-version": "string", key: "string", q: "string",
   agent: "string", client: "string", model: "string", from: "string", to: "string",
   item: "string", data: "string", type: "string", collection: "string",
-  since: "string", limit: "string", stale: "string", dir: "string",
+  since: "string", limit: "string", stale: "string", dir: "string", lang: "string",
 };
 // --version N is the record version (optimistic locking); --version alone
 // prints the CLI version.
@@ -46,7 +46,7 @@ const [cmd, sub, arg, ...rest] = positionals;
 const configDir = join(process.env.XDG_CONFIG_HOME || join(homedir(), ".config"), "sapucahy");
 const configFile = join(configDir, "config.json");
 const shown = configFile.startsWith(homedir()) ? "~" + configFile.slice(homedir().length) : configFile;
-const KEYS = ["url", "tokenFile", "client", "model", "modelVersion"];
+const KEYS = ["url", "tokenFile", "client", "model", "modelVersion", "lang"];
 function readConfig() {
   try {
     return JSON.parse(readFileSync(configFile, "utf8"));
@@ -64,7 +64,14 @@ function settings() {
     client: env.SAPUCAHY_CLIENT || file.client || "Sapucahy CLI",
     model: env.SAPUCAHY_MODEL || file.model || "",
     modelVersion: env.SAPUCAHY_MODEL_VERSION || file.modelVersion || "",
+    lang: env.SAPUCAHY_LANG || file.lang || "pt",
   };
+}
+
+function captureLang() {
+  const code = v.lang || settings().lang;
+  if (!CAPTURE_LANGS.includes(code)) throw Error("Língua inválida. Use: " + CAPTURE_LANGS.join(", "));
+  return code;
 }
 
 // ---------- HTTP ----------
@@ -231,13 +238,15 @@ const commands = {
     run: () => api("review" + (v.stale ? "?stale=" + Number(v.stale) : "")),
   },
   capture: {
-    usage: 'capture "TEXTO" [--project ID] [--raw] [--direct] [--key UUID]',
-    help: 'Captura em linguagem natural: "Revisar coleta sexta #Projeto @Ana ! +ligar para Ana". --raw grava o texto literal.',
+    usage: 'capture "TEXTO" [--project ID] [--lang CÓDIGO] [--raw] [--direct] [--key UUID]',
+    help:
+      'Captura em linguagem natural: "Revisar coleta sexta #Projeto @Ana ! +ligar para Ana". --raw grava o texto literal. ' +
+      "--lang (ou a chave lang da configuração) escolhe a língua das datas: " + CAPTURE_LANGS.join(", ") + ".",
     async run() {
       if (!sub) throw Error("Informe o texto da captura.");
       const { day } = await today();
       const places = (await records()).filter((r) => ["space", "project"].includes(r.type) && !r.archived);
-      const parsed = v.raw ? { title: sub } : parseCapture(sub, { today: day, projects: places });
+      const parsed = v.raw ? { title: sub } : parseCapture(sub, { today: day, projects: places, lang: captureLang() });
       if (parsed.candidates?.length > 1)
         throw Error("Projeto ambíguo: " + parsed.candidates.map((p) => p.title + " (" + p.id + ")").join(", "));
       const parent = parsed.project?.id || (await scopeId());
@@ -380,7 +389,7 @@ function helpText(name) {
     ...Object.entries(commands).map(([k, c]) => "  " + k.padEnd(width + 2) + c.help),
     "",
     "Opções gerais: --json (JSON compacto) · --pretty (JSON indentado) · --direct (aplicar em vez de sugerir) · --key UUID (idempotência)",
-    `Configuração: ${shown} ou SAPUCAHY_URL, SAPUCAHY_TOKEN_FILE, SAPUCAHY_CLIENT, SAPUCAHY_MODEL, SAPUCAHY_MODEL_VERSION.`,
+    `Configuração: ${shown} ou SAPUCAHY_URL, SAPUCAHY_TOKEN_FILE, SAPUCAHY_CLIENT, SAPUCAHY_MODEL, SAPUCAHY_MODEL_VERSION, SAPUCAHY_LANG.`,
     `Status: ${STATUSES.join(", ")}.`,
     "",
   ].join("\n");

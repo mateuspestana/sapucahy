@@ -13,6 +13,7 @@ import {
 import { Graph as DGraph, layout } from "@dagrejs/dagre";
 import "@xyflow/react/dist/style.css";
 import { statusKey, date, Empty } from "./lib";
+import { tr } from "./i18n";
 
 const W = 200,
   H = 70;
@@ -28,7 +29,7 @@ function TaskNode({ data }: any) {
       <strong>{data.title}</strong>
       <small>
         <i className={"dot st-" + statusKey(data.status)} aria-hidden="true" />
-        {data.status}
+        {tr(data.status)}
         {data.due && " · " + date(data.due)}
         {data.owner && " · " + data.owner}
       </small>
@@ -40,10 +41,10 @@ const nodeTypes = { task: TaskNode };
 // Edges always point from what comes first to what comes after.
 const flow = (l) =>
   l.relation === "gera"
-    ? { from: l.parent, to: l.target, label: "gera" }
+    ? { from: l.parent, to: l.target, label: tr("gera") }
     : l.relation === "substitui"
-      ? { from: l.target, to: l.parent, label: "substituída por" }
-      : { from: l.target, to: l.parent, label: "libera" };
+      ? { from: l.target, to: l.parent, label: tr("substituída por") }
+      : { from: l.target, to: l.parent, label: tr("libera") };
 
 export default function Graph({ ctx, List, options }) {
   const links = ctx
@@ -129,15 +130,15 @@ export default function Graph({ ctx, List, options }) {
     return { nodes, edges, held };
   }, [id, depth, impact, links.length, ctx.items]);
 
-  if (!id) return <Empty title="Nenhuma ficha neste projeto.">Crie fichas e relacione-as para ver o mapa.</Empty>;
+  if (!id) return <Empty title={tr("Nenhuma ficha neste projeto.")}>{tr("Crie fichas e relacione-as para ver o mapa.")}</Empty>;
 
   return (
     <>
       <div className="tools">
         <label className="field">
-          Centro
+          {tr("Centro")}
           <select
-            aria-label="Centro do grafo"
+            aria-label={tr("Centro do grafo")}
             value={id}
             onChange={(e) => {
               setFocus(e.target.value);
@@ -147,18 +148,18 @@ export default function Graph({ ctx, List, options }) {
             {options(ctx.items)}
           </select>
         </label>
-        <button onClick={() => setDepth(depth + 1)}>Expandir vizinhos</button>
+        <button onClick={() => setDepth(depth + 1)}>{tr("Expandir vizinhos")}</button>
         <label className="inline">
           <input type="checkbox" checked={impact} onChange={(e) => setImpact(e.target.checked)} />
-          Mostrar impacto
+          {tr("Mostrar impacto")}
         </label>
-        <span className="legend">As setas vão do que vem antes para o que vem depois.</span>
+        <span className="legend">{tr("As setas vão do que vem antes para o que vem depois.")}</span>
       </div>
       {impact && (
         <p className="impact" role="status">
           {held.size
-            ? "“" + ctx.by(id).title + "” segura " + held.size + (held.size > 1 ? " fichas." : " ficha.")
-            : "Nada depende de “" + ctx.by(id).title + "”."}
+            ? tr("“{title}” segura {n} ficha.|“{title}” segura {n} fichas.", { title: ctx.by(id).title, n: held.size })
+            : tr("Nada depende de “{title}”.", { title: ctx.by(id).title })}
         </p>
       )}
       <div className="graph">
@@ -180,14 +181,14 @@ export default function Graph({ ctx, List, options }) {
           <Controls showInteractive={false} />
         </ReactFlow>
       </div>
-      <p className="hint">Clique num nó para centralizar; clique no centro ou dê dois cliques para abrir a ficha.</p>
-      <h3>Dependem desta ficha</h3>
+      <p className="hint">{tr("Clique num nó para centralizar; clique no centro ou dê dois cliques para abrir a ficha.")}</p>
+      <h3>{tr("Dependem desta ficha")}</h3>
       <List
         ctx={ctx}
         items={links
           .filter((l) => l.target === id && l.relation === "depende de")
           .map((l) => ctx.by(l.parent))}
-        empty="Nenhuma ficha depende desta."
+        empty={tr("Nenhuma ficha depende desta.")}
       />
     </>
   );
