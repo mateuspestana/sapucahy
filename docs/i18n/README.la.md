@@ -135,7 +135,7 @@ sequenceDiagram
   A-->>G: propositio exspectans
   D->>A: probat in pagina Suggestionum
   A-->>A: adhibet et notat "Proposuit · Dominus probavit"
-  G->>A: POST /log "Feci X; restat Y"
+  G->>A: POST /log "Feci X, restat Y"
   A-->>G: progressus notatus (ius log, sine probatione)
   G->>A: GET /history?since=SEQ
 ```

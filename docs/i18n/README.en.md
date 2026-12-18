@@ -135,7 +135,7 @@ sequenceDiagram
   A-->>G: pending proposal
   D->>A: approves on the Suggestions screen
   A-->>A: applies and records "Suggested · Owner approved"
-  G->>A: POST /log "Did X; Y is missing"
+  G->>A: POST /log "Did X, Y is missing"
   A-->>G: update recorded (log right, no approval)
   G->>A: GET /history?since=SEQ
 ```

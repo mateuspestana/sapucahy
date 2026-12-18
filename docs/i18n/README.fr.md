@@ -135,7 +135,7 @@ sequenceDiagram
   A-->>G: proposition en attente
   D->>A: approuve sur l'écran Suggestions
   A-->>A: applique et consigne « A proposé · Propriétaire a approuvé »
-  G->>A: POST /log "Fait X ; reste Y"
+  G->>A: POST /log "Fait X, reste Y"
   A-->>G: avancée enregistrée (droit log, sans approbation)
   G->>A: GET /history?since=SEQ
 ```
