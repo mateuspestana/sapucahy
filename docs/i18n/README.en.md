@@ -97,7 +97,7 @@ becomes the card "Revisar contrato" (review contract), due next Friday, in proje
 
 **Keyboard.** `⌘K` opens the palette (search and commands), `C` captures, `?` lists shortcuts, `g h`/`g e`/`g r` go to Today, Inbox and Review, `j`/`k` move between rows, `x` completes, `1` to `7` change the status.
 
-**Look and feel.** Light and dark themes (automatic or fixed), Fraunces for titles, short transitions that respect `prefers-reduced-motion`, a layout tested at 1366 and 390 px wide. The end-to-end test runs axe on the main screens in both themes.
+**Look and feel.** Light and dark themes (automatic or fixed), Piazzolla for titles, short transitions that respect `prefers-reduced-motion`, a layout tested at 1366 and 390 px wide. The end-to-end test runs axe on the main screens in both themes.
 
 ## Architecture
 

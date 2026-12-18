@@ -97,7 +97,7 @@ diventa la scheda "Revisar contrato" (rivedere il contratto), con scadenza vener
 
 **Tastiera.** `⌘K` apre la palette (ricerca e comandi), `C` acquisisce, `?` mostra le scorciatoie, `g h`/`g e`/`g r` portano a Oggi, Posta in arrivo e Revisione, `j`/`k` scorrono le righe, `x` conclude, da `1` a `7` cambiano lo stato.
 
-**Aspetto.** Tema chiaro e scuro (automatico o fisso), Fraunces per i titoli, transizioni brevi che rispettano `prefers-reduced-motion`, layout provato a 1366 e 390 px di larghezza. Il test end-to-end esegue axe sulle schermate principali in entrambi i temi.
+**Aspetto.** Tema chiaro e scuro (automatico o fisso), Piazzolla per i titoli, transizioni brevi che rispettano `prefers-reduced-motion`, layout provato a 1366 e 390 px di larghezza. Il test end-to-end esegue axe sulle schermate principali in entrambi i temi.
 
 ## Architettura
 

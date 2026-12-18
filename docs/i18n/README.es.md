@@ -97,7 +97,7 @@ se convierte en la ficha "Revisar contrato", con fecha el próximo viernes, en e
 
 **Teclado.** `⌘K` abre la paleta (búsqueda y comandos), `C` captura, `?` muestra los atajos, `g h`/`g e`/`g r` van a Hoy, Bandeja y Revisión, `j`/`k` recorren filas, `x` concluye, `1` a `7` cambian el estado.
 
-**Aspecto.** Temas claro y oscuro (automático o fijo), Fraunces en los títulos, transiciones cortas que respetan `prefers-reduced-motion`, diseño probado a 1366 y 390 px de ancho. La prueba de extremo a extremo ejecuta axe en las pantallas principales en ambos temas.
+**Aspecto.** Temas claro y oscuro (automático o fijo), Piazzolla en los títulos, transiciones cortas que respetan `prefers-reduced-motion`, diseño probado a 1366 y 390 px de ancho. La prueba de extremo a extremo ejecuta axe en las pantallas principales en ambos temas.
 
 ## Arquitectura
 

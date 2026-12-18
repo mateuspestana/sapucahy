@@ -97,7 +97,7 @@ fit scheda "Revisar contrato" (pactum recognoscere), proxima feria sexta debita,
 
 **Claviatura.** `⌘K` palettam aperit (quaestio et iussa), `C` capit, `?` compendia ostendit, `g h`/`g e`/`g r` ad Hodie, Receptaculum et Recognitionem ducunt, `j`/`k` per lineas movent, `x` perficit, `1` ad `7` statum mutant.
 
-**Species.** Species clara et obscura (sua sponte vel fixa), litterae Fraunces in titulis, transitus breves qui `prefers-reduced-motion` observant, dispositio in latitudine 1366 et 390 punctorum probata. Probatio ab initio ad finem axe in paginis praecipuis utraque specie exercet.
+**Species.** Species clara et obscura (sua sponte vel fixa), litterae Piazzolla in titulis, transitus breves qui `prefers-reduced-motion` observant, dispositio in latitudine 1366 et 390 punctorum probata. Probatio ab initio ad finem axe in paginis praecipuis utraque specie exercet.
 
 ## Architectura
 

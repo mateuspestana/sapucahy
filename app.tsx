@@ -5,7 +5,7 @@ import { useReactTable, getCoreRowModel } from "@tanstack/react-table";
 const Graph = React.lazy(() => import("./graph"));
 import "@fontsource-variable/manrope";
 import "@fontsource-variable/source-sans-3";
-import "@fontsource-variable/fraunces";
+import "@fontsource-variable/piazzolla/opsz.css";
 import {
   Sun,
   Moon,

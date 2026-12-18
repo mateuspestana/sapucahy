@@ -97,7 +97,7 @@ devient la fiche « Revisar contrato » (relire le contrat), à rendre vendredi 
 
 **Clavier.** `⌘K` ouvre la palette (recherche et commandes), `C` saisit, `?` affiche les raccourcis, `g h`/`g e`/`g r` mènent à Aujourd'hui, Boîte de réception et Revue, `j`/`k` parcourent les lignes, `x` termine, `1` à `7` changent le statut.
 
-**Apparence.** Thèmes clair et sombre (automatique ou fixe), Fraunces pour les titres, transitions courtes qui respectent `prefers-reduced-motion`, mise en page testée à 1366 et 390 px de large. Le test de bout en bout exécute axe sur les écrans principaux dans les deux thèmes.
+**Apparence.** Thèmes clair et sombre (automatique ou fixe), Piazzolla pour les titres, transitions courtes qui respectent `prefers-reduced-motion`, mise en page testée à 1366 et 390 px de large. Le test de bout en bout exécute axe sur les écrans principaux dans les deux thèmes.
 
 ## Architecture
 

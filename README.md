@@ -101,7 +101,7 @@ vira a ficha "Revisar contrato", com prazo na próxima sexta, no projeto Atlas, 
 
 **Teclado.** `⌘K` abre a paleta (busca e comandos), `C` captura, `?` mostra os atalhos, `g h`/`g e`/`g r` vão para Hoje, Entrada e Revisão, `j`/`k` percorrem linhas, `x` conclui, `1` a `7` mudam o status.
 
-**Visual.** Modo claro e escuro (automático ou fixo), tipografia Fraunces nos títulos, transições curtas que respeitam `prefers-reduced-motion`, layout testado em 1366 e 390 px de largura. O teste ponta a ponta roda o axe nas telas principais nos dois temas.
+**Visual.** Modo claro e escuro (automático ou fixo), tipografia Piazzolla nos títulos, transições curtas que respeitam `prefers-reduced-motion`, layout testado em 1366 e 390 px de largura. O teste ponta a ponta roda o axe nas telas principais nos dois temas.
 
 ## Arquitetura
 
