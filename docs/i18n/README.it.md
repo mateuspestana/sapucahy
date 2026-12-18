@@ -45,7 +45,7 @@ In pratica:
 - Le regole stanno sul server: permessi per Space e per operazione, proposte con approvazione, cronologia immutabile, provenienza dichiarata (client, modello e versione). Un agente configurato male non può aggirarle, perché la CLI è solo un client.
 - Tutto si verifica e si diagnostica con `curl`.
 
-Obsidian è arrivato a una conclusione simile: dalla versione 1.12 offre una CLI ufficiale e connettori basati su skill, senza un proprio server MCP.
+Anche Obsidian offre una CLI ufficiale (dall'installer 1.12) per automazione e integrazione con strumenti esterni.
 
 ## Confronto
 
@@ -55,7 +55,7 @@ Verificato sulla documentazione pubblica di ciascun prodotto a dicembre 2026. Qu
 |---|---|---|---|---|---|
 | Dove stanno i dati | Un file SQLite sul tuo server | Cloud di Notion | Cloud di Doist | Cloud di Atlassian / Asana | File Markdown sul tuo disco |
 | Self-hosting | Sì (Docker Compose) | No | No | No | App locale; sincronizzazione opzionale |
-| Come si collegano gli agenti | Skill + CLI + REST, un token per agente | Server MCP in hosting (OAuth) e API | Server MCP in hosting (OAuth) e API | Server MCP in hosting e API | CLI ufficiale e skill; MCP tramite plugin della comunità |
+| Come si collegano gli agenti | Skill + CLI + REST, un token per agente | Server MCP in hosting (OAuth) e API | Server MCP in hosting (OAuth) e API | Server MCP in hosting e API | CLI ufficiale; MCP tramite plugin della comunità |
 | Che cosa può fare un agente | Definito per Space: `read`, `suggest`, `log` o `write`. Senza `write`, ogni modifica diventa una proposta da approvare | Ciò che può l'account collegato | Ciò che può l'account collegato | Ciò che può l'account collegato | Ciò che consente il plugin o la CLI |
 | Team e collaborazione | No: una persona proprietaria per istanza | Sì | Sì | Sì | Limitata |
 | App native e uso offline | No: web responsive, serve il server | Sì (offline per dispositivo dal 2025) | Sì | Sì | Sì |

@@ -45,7 +45,7 @@ Concrètement :
 - Les règles vivent sur le serveur : permissions par Space et par opération, propositions soumises à approbation, historique immuable, provenance déclarée (client, modèle et version). Un agent mal configuré ne peut pas les contourner, car la CLI n'est qu'un client.
 - Tout s'audite et se débogue avec `curl`.
 
-Obsidian est arrivé à une conclusion voisine : depuis la version 1.12, il propose une CLI officielle et des connecteurs fondés sur des skills, sans serveur MCP propre.
+Obsidian propose aussi une CLI officielle (depuis l'installateur 1.12) pour l'automatisation et l'intégration avec des outils externes.
 
 ## Comparaison
 
@@ -55,7 +55,7 @@ Vérifié dans la documentation publique de chaque produit en décembre 2026. Ce
 |---|---|---|---|---|---|
 | Où sont les données | Un fichier SQLite sur votre serveur | Cloud de Notion | Cloud de Doist | Cloud d'Atlassian / d'Asana | Fichiers Markdown sur votre disque |
 | Auto-hébergement | Oui (Docker Compose) | Non | Non | Non | Application locale ; synchronisation en option |
-| Connexion des agents | Skill + CLI + REST, un jeton par agent | Serveur MCP hébergé (OAuth) et API | Serveur MCP hébergé (OAuth) et API | Serveurs MCP hébergés et API | CLI officielle et skills ; MCP via des plugins communautaires |
+| Connexion des agents | Skill + CLI + REST, un jeton par agent | Serveur MCP hébergé (OAuth) et API | Serveur MCP hébergé (OAuth) et API | Serveurs MCP hébergés et API | CLI officielle ; MCP via des plugins communautaires |
 | Ce qu'un agent peut faire | Défini par Space : `read`, `suggest`, `log` ou `write`. Sans `write`, toute modification devient une proposition à approuver | Ce que peut le compte connecté | Ce que peut le compte connecté | Ce que peut le compte connecté | Ce que permet le plugin ou la CLI |
 | Équipes et collaboration | Non : une personne propriétaire par instance | Oui | Oui | Oui | Limitée |
 | Applications natives et hors ligne | Non : web adaptatif, nécessite le serveur | Oui (hors ligne par appareil depuis 2025) | Oui | Oui | Oui |

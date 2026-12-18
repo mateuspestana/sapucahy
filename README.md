@@ -49,7 +49,7 @@ O que isso traz na prática:
 - As regras ficam no servidor: permissões por Space e por operação, propostas com aprovação, histórico imutável, proveniência declarada (cliente, modelo e versão). Um agente mal configurado não consegue escapar delas, porque a CLI é só um cliente.
 - Dá para auditar e depurar com `curl`.
 
-O Obsidian chegou a uma conclusão parecida: desde a versão 1.12 tem CLI oficial e conectores baseados em skills, sem servidor MCP próprio.
+O Obsidian também oferece uma CLI oficial (a partir do instalador 1.12), voltada a automação e integração com ferramentas externas.
 
 ## Como se compara
 
@@ -59,7 +59,7 @@ Conferido na documentação pública de cada produto em dezembro de 2026. Esses 
 |---|---|---|---|---|---|
 | Onde ficam os dados | Um arquivo SQLite no seu servidor | Nuvem do Notion | Nuvem da Doist | Nuvem da Atlassian / da Asana | Arquivos Markdown no seu disco |
 | Auto-hospedagem | Sim (Docker Compose) | Não | Não | Não | App local; sincronização opcional |
-| Como agentes se conectam | Skill + CLI + REST, um token por agente | Servidor MCP hospedado (OAuth) e API | Servidor MCP hospedado (OAuth) e API | Servidores MCP hospedados e API | CLI oficial e skills; MCP por plugins da comunidade |
+| Como agentes se conectam | Skill + CLI + REST, um token por agente | Servidor MCP hospedado (OAuth) e API | Servidor MCP hospedado (OAuth) e API | Servidores MCP hospedados e API | CLI oficial; MCP por plugins da comunidade |
 | O que o agente pode fazer | Definido por Space: `read`, `suggest`, `log` ou `write`. Sem `write`, toda mudança vira proposta que você aprova | O que a conta conectada pode | O que a conta conectada pode | O que a conta conectada pode | O que o plugin ou a CLI permitem |
 | Equipes e colaboração | Não: um dono por instância | Sim | Sim | Sim | Limitada |
 | Apps nativos e modo offline | Não: web responsiva, precisa do servidor | Sim (offline por aparelho desde 2025) | Sim | Sim | Sim |

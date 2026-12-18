@@ -45,7 +45,7 @@ Re vera:
 - Regulae in servitore manent: iura per Spatium et per operationem, propositiones probandae, historia immutabilis, origo declarata (cliens, exemplar, versio). Agens male institutus eas effugere non potest, quia CLI nihil nisi cliens est.
 - Omnia per `curl` inspici et emendari possunt.
 
-Obsidian ad similem sententiam pervenit: inde a versione 1.12 CLI officialem et connexus per skills praebet, sine servitore MCP proprio.
+Obsidian quoque CLI officialem praebet (inde ab installatore 1.12) ad automationem et coniunctionem cum instrumentis externis.
 
 ## Comparatio
 
@@ -55,7 +55,7 @@ Ex documentis publicis cuiusque producti mense Decembri MMXXVI comprobata. Haec 
 |---|---|---|---|---|---|
 | Ubi data sint | Unus plicus SQLite in tuo servitore | Nubes Notion | Nubes Doist | Nubes Atlassian / Asana | Plicae Markdown in tuo disco |
 | Hospitium proprium | Ita (Docker Compose) | Non | Non | Non | Applicatio localis; synchronizatio ad libitum |
-| Quomodo agentes se coniungant | Skill + CLI + REST, una tessera cuique agenti | Servitor MCP in nube (OAuth) et API | Servitor MCP in nube (OAuth) et API | Servitores MCP in nube et API | CLI officialis et skills; MCP per additamenta communitatis |
+| Quomodo agentes se coniungant | Skill + CLI + REST, una tessera cuique agenti | Servitor MCP in nube (OAuth) et API | Servitor MCP in nube (OAuth) et API | Servitores MCP in nube et API | CLI officialis; MCP per additamenta communitatis |
 | Quid agens facere possit | Per Spatium statuitur: `read`, `suggest`, `log` vel `write`. Sine `write`, omnis mutatio fit propositio a te probanda | Quod ratio coniuncta potest | Quod ratio coniuncta potest | Quod ratio coniuncta potest | Quod additamentum vel CLI sinit |
 | Turmae et collaboratio | Non: unus dominus in quaque instantia | Ita | Ita | Ita | Limitata |
 | Applicationes nativae et usus sine rete | Non: tela accommodata, servitore eget | Ita (sine rete per singula instrumenta inde ab MMXXV) | Ita | Ita | Ita |

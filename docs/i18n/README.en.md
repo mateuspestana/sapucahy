@@ -45,7 +45,7 @@ In practice:
 - The rules live on the server: permissions per Space and per operation, proposals with approval, an immutable history, declared provenance (client, model and version). A misconfigured agent cannot bypass them, because the CLI is only a client.
 - You can audit and debug everything with `curl`.
 
-Obsidian reached a similar conclusion: since version 1.12 it ships an official CLI and skill-based connectors, with no MCP server of its own.
+Obsidian also offers an official CLI (from the 1.12 installer on) for scripting, automation and integration with external tools.
 
 ## How it compares
 
@@ -55,7 +55,7 @@ Checked against each product's public documentation in December 2026. These prod
 |---|---|---|---|---|---|
 | Where data lives | One SQLite file on your server | Notion's cloud | Doist's cloud | Atlassian's / Asana's cloud | Markdown files on your disk |
 | Self-hosting | Yes (Docker Compose) | No | No | No | Local app; optional sync |
-| How agents connect | Skill + CLI + REST, one token per agent | Hosted MCP server (OAuth) and API | Hosted MCP server (OAuth) and API | Hosted MCP servers and API | Official CLI and skills; MCP via community plugins |
+| How agents connect | Skill + CLI + REST, one token per agent | Hosted MCP server (OAuth) and API | Hosted MCP server (OAuth) and API | Hosted MCP servers and API | Official CLI; MCP via community plugins |
 | What an agent may do | Set per Space: `read`, `suggest`, `log` or `write`. Without `write`, every change is a proposal you approve | Whatever the connected account can | Whatever the connected account can | Whatever the connected account can | Whatever the plugin or CLI allows |
 | Teams and collaboration | No: one owner per instance | Yes | Yes | Yes | Limited |
 | Native apps and offline use | No: responsive web, needs the server | Yes (offline per device since 2025) | Yes | Yes | Yes |
