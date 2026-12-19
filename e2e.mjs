@@ -83,6 +83,16 @@ try {
   await page.reload();
   await page.getByRole("heading", { level: 1, name: "Hoje" }).waitFor();
 
+  // Próximos passos de um Space misturam os projetos e seguem o prazo.
+  await page.goto(url + "/#" + demo.produto.id);
+  await page.locator("article nav").getByRole("button", { name: "Próximos passos", exact: true }).click();
+  await page.locator("[data-row]").first().waitFor();
+  const dueOf = Object.fromEntries((await get("records")).map((r) => [r.id, r.due || "9999"]));
+  const shown = await page.locator("[data-row]").evaluateAll((rows) => rows.map((r) => r.dataset.row));
+  const dues = shown.map((id) => dueOf[id]);
+  assert.ok(dues.length > 3, "Próximos passos vazio");
+  assert.deepEqual(dues, [...dues].sort(), "Próximos passos fora da ordem de prazo: " + dues.join(" "));
+
   // Screens in both themes and both widths.
   const screens = [
     ["hoje", "Hoje"],

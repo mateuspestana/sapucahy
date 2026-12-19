@@ -10,6 +10,11 @@ import { tr, formatIn } from "./i18n";
 export type Row = { id: string; type: string; [k: string]: any };
 export const status: string[] = statusList;
 export const isOpen = (r) => !["Concluído", "Cancelado"].includes(r.status);
+// Próximos passos: prazo mais próximo primeiro (sem prazo no fim), depois a
+// ficha mexida por último; o mesmo critério de `sapucahy next`.
+export const byDue = (a, b) =>
+  (a.due || "9999").localeCompare(b.due || "9999") ||
+  String(b.updated || "").localeCompare(String(a.updated || ""));
 // One hue per status, tuned to read on both themes (see --st-* in style.css).
 export const statusKey = (s) =>
   ({

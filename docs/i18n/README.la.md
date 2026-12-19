@@ -219,8 +219,8 @@ DATA=data-demo npm start       # http://127.0.0.1:3111
 2. CLI et skill institue:
 
    ```sh
-   ops/package.sh                          # sapucahy-2.0.0.tgz gignit
-   npm install -g ./sapucahy-2.0.0.tgz
+   ops/package.sh                          # sapucahy-2.0.1.tgz gignit
+   npm install -g ./sapucahy-2.0.1.tgz
    sapucahy config set url https://planner.example.com
    sapucahy config set tokenFile ~/.config/sapucahy/agens-meus.token
    sapucahy config set client "Claude Code"

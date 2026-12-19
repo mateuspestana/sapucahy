@@ -56,6 +56,7 @@ import {
   zoned,
   status,
   isOpen,
+  byDue,
   options,
   Button,
   Dialog,
@@ -1637,7 +1638,7 @@ function Workspace({ ctx, mode }) {
             </p>
           )}
           <h2>{tr("Próximos passos")}</h2>
-          <List ctx={ctx} items={items.filter((r) => isOpen(r)).slice(0, 5)} empty={tr("Nenhuma ficha aberta.")} />
+          <List ctx={ctx} items={items.filter((r) => isOpen(r)).sort(byDue).slice(0, 5)} empty={tr("Nenhuma ficha aberta.")} />
           <h2>{tr("Atividade recente")}</h2>
           <Timeline ctx={ctx} limit={5} />
           {root.type === "space" && (
@@ -1656,7 +1657,7 @@ function Workspace({ ctx, mode }) {
       </div>
     );
   if (mode === "Próximos passos")
-    return <List ctx={ctx} items={items.filter((r) => isOpen(r))} />;
+    return <List ctx={ctx} items={items.filter((r) => isOpen(r)).sort(byDue)} />;
   if (mode === "Histórico") return <Timeline ctx={ctx} />;
   if (mode === "Grafo")
     return root?.type === "project" ? (
