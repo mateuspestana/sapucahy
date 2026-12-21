@@ -1161,9 +1161,16 @@ td:first-child button {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-/* No mapa geral, a borda esquerda leva a cor do Space. */
-.node[style*="--space"] {
-  border-left: 4px solid var(--space);
+/* No mapa geral, um marcador antes do projeto leva a cor do Space. */
+.node[style*="--space"] .where::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 5px;
+  border-radius: 2px;
+  background: var(--space);
+  vertical-align: 0;
 }
 .mapTools input:not([type]) {
   min-width: min(280px, 100%);

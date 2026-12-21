@@ -219,8 +219,8 @@ DATA=data-demo npm start       # http://127.0.0.1:3111
 2. Установите CLI и skill:
 
    ```sh
-   ops/package.sh                          # собирает sapucahy-2.1.0.tgz
-   npm install -g ./sapucahy-2.1.0.tgz
+   ops/package.sh                          # собирает sapucahy-2.1.1.tgz
+   npm install -g ./sapucahy-2.1.1.tgz
    sapucahy config set url https://planner.example.com
    sapucahy config set tokenFile ~/.config/sapucahy/my-agent.token
    sapucahy config set client "Claude Code"

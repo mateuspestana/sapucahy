@@ -1,6 +1,6 @@
 {
   "name": "sapucahy",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "Planner pessoal com suporte agêntico sem MCP: Skill + CLI + API REST",
   "keywords": [
     "planner",
