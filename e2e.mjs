@@ -93,6 +93,62 @@ try {
   assert.ok(dues.length > 3, "Próximos passos vazio");
   assert.deepEqual(dues, [...dues].sort(), "Próximos passos fora da ordem de prazo: " + dues.join(" "));
 
+  // Retomar (Hoje): as fichas mexidas por último, em ordem de prazo.
+  await page.goto(url + "/#Hoje");
+  await page.getByRole("heading", { level: 2, name: "Retomar" }).waitFor();
+  const resume = await page.evaluate(() => {
+    const h = [...document.querySelectorAll("h2")].find((x) => x.textContent === "Retomar");
+    const ids = [];
+    for (let e = h.nextElementSibling; e && e.tagName !== "H2"; e = e.nextElementSibling)
+      e.querySelectorAll("[data-row]").forEach((r) => ids.push(r.dataset.row)), e.dataset.row && ids.push(e.dataset.row);
+    return ids;
+  });
+  const resumeDues = resume.map((id) => dueOf[id]);
+  assert.ok(resumeDues.length > 3, "Retomar vazio");
+  assert.deepEqual(resumeDues, [...resumeDues].sort(), "Retomar fora da ordem de prazo: " + resumeDues.join(" "));
+
+  // Ficha: o que ela espera e o que libera, e ligar outra pelo nome.
+  await page.goto(url + "/#" + orion.id);
+  await page.locator("article nav").getByRole("button", { name: "Quadro", exact: true }).click();
+  await page.locator(".card").filter({ hasText: demo.api.title }).getByRole("button", { name: demo.api.title, exact: true }).click();
+  const deps = page.locator("dialog .deps");
+  await deps.locator(".chain").waitFor();
+  assert.ok((await deps.locator(".chain > div").first().textContent()).includes(modelar.title), "Espera por sem a modelagem");
+  assert.ok((await deps.locator(".chain > div").last().textContent()).includes(checkout.title), "Libera sem o checkout");
+  await deps.getByLabel("Tipo de ligação").selectOption("libera");
+  await deps.getByRole("combobox", { name: "Buscar ficha para ligar" }).fill(demo.pix.title);
+  await deps.getByRole("listbox").getByRole("option").first().waitFor();
+  await page.keyboard.press("Enter");
+  await deps.locator(".chain > div").last().getByText(demo.pix.title).waitFor();
+  await deps.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(250);
+  await page.screenshot({ path: shots + "/ficha-deps-light-1366.png" });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await deps.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(250);
+  await page.screenshot({ path: shots + "/ficha-deps-light-390.png" });
+  await page.setViewportSize({ width: 1366, height: 900 });
+  const made = (await get("records")).find((r) => r.type === "link" && !r.archived && r.parent === demo.pix.id && r.target === demo.api.id);
+  assert.equal(made?.relation, "depende de", "ligação criada pela ficha");
+  await deps.getByRole("button", { name: "Remover ligação com “" + demo.pix.title + "”" }).click();
+  await deps.locator(".chain > div").last().getByText(demo.pix.title).waitFor({ state: "detached" });
+  await page.getByRole("button", { name: "Fechar", exact: true }).first().click();
+  await closed();
+
+  // Grafo do Space: junta os projetos e diz de qual projeto é cada ficha.
+  await page.goto(url + "/#" + demo.produto.id);
+  await page.locator("article nav").getByRole("button", { name: "Grafo", exact: true }).click();
+  await page.locator(".react-flow__node").first().waitFor();
+  assert.ok((await page.locator(".react-flow__node").count()) >= 6, "grafo do Space incompleto");
+  await page.locator(".node .where").first().waitFor();
+
+  // Mapa geral: clicar destaca a cadeia e resume o que vem antes e depois.
+  await page.goto(url + "/#Mapa");
+  await page.getByRole("heading", { level: 1, name: "Mapa", exact: true }).waitFor();
+  await page.locator(".react-flow__node").filter({ hasText: demo.api.title }).click();
+  await page.locator(".mapBar").getByText("Antes dela: 1 · Depois dela: 3").waitFor();
+  assert.ok((await page.locator(".node.dim").count()) > 0, "mapa sem destaque da cadeia");
+
   // Screens in both themes and both widths.
   const screens = [
     ["hoje", "Hoje"],
@@ -102,6 +158,8 @@ try {
     ["tabela", backlog.id, "Tabela"],
     ["calendario", orion.id, "Calendário"],
     ["revisao", "Revisão"],
+    ["mapa", "Mapa"],
+    ["grafo-space", demo.produto.id, "Grafo"],
     ["entrada", "Entrada"],
     ["dias", "Próximos dias"],
     ["responsavel", "Na mão de quem?"],
@@ -109,7 +167,8 @@ try {
     ["historico", "Histórico"],
     ["agentes", "Agentes"],
   ];
-  const titleOf = (hash) => (hash === orion.id ? "Orion" : hash === backlog.id ? "Backlog" : hash);
+  const titleOf = (hash) =>
+    hash === orion.id ? "Orion" : hash === backlog.id ? "Backlog" : hash === demo.produto.id ? demo.produto.title : hash;
   for (const scheme of ["light", "dark"]) {
     await page.emulateMedia({ colorScheme: scheme });
     for (const [width, height] of [
@@ -121,7 +180,7 @@ try {
         await page.goto(url + "/#" + encodeURIComponent(hash));
         await page.getByRole("heading", { level: 1, name: titleOf(hash), exact: true }).waitFor();
         if (tab) await page.locator("article nav").getByRole("button", { name: tab, exact: true }).click();
-        if (name === "grafo") await page.locator(".react-flow__node").first().waitFor();
+        if (["grafo", "grafo-space", "mapa"].includes(name)) await page.locator(".react-flow__node").first().waitFor();
         if (name === "revisao") await page.locator(".steps").waitFor();
         await page.waitForTimeout(220);
         await page.screenshot({ path: `${shots}/${name}-${scheme}-${width}.png` });
@@ -165,14 +224,16 @@ try {
   await click("Fechar");
   await closed();
 
-  // Graph with impact mode.
+  // Project graph: clicking a card lights up its chain; "Ver tudo" clears it.
   await page.locator("article nav").getByRole("button", { name: "Grafo", exact: true }).click();
   await page.locator(".react-flow__node").first().waitFor();
   assert.ok((await page.locator(".react-flow__node").count()) >= 3);
-  await page.getByLabel("Mostrar impacto").check();
-  await page.getByText(/segura \d+ ficha/).waitFor();
+  await page.locator(".react-flow__node").filter({ hasText: demo.checkout.title }).click();
+  await page.locator(".mapBar").getByText(/Antes dela: 2 · Depois dela: \d/).waitFor();
   await page.waitForTimeout(350);
-  await page.screenshot({ path: shots + "/grafo-impacto-light-1366.png" });
+  await page.screenshot({ path: shots + "/grafo-cadeia-light-1366.png" });
+  await page.locator(".mapBar").getByRole("button", { name: "Ver tudo" }).click();
+  await page.locator(".mapBar").waitFor({ state: "detached" });
 
   // Natural-language capture with chips.
   await page.goto(url + "/#Hoje");

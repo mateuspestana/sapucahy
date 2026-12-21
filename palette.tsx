@@ -114,6 +114,7 @@ export const SHORTCUTS: [string, string][] = [
   ["G  E", "Ir para Entrada"],
   ["G  D", "Ir para Próximos dias"],
   ["G  R", "Ir para Revisão semanal"],
+  ["G  M", "Ir para Mapa"],
   ["G  S", "Ir para Sugestões"],
   ["?", "Mostrar esta ajuda"],
 ];
@@ -153,7 +154,7 @@ type Handlers = {
   status: (id: string, index: number) => void;
   priority: (id: string) => void;
 };
-const GOTO = { h: "Hoje", e: "Entrada", d: "Próximos dias", r: "Revisão", s: "Sugestões" };
+const GOTO = { h: "Hoje", e: "Entrada", d: "Próximos dias", r: "Revisão", m: "Mapa", s: "Sugestões" };
 
 // Rows opt in with data-row="<id>"; J/K move focus between them in DOM order.
 export function useShortcuts(enabled: boolean, h: Handlers) {

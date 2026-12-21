@@ -66,7 +66,7 @@ Where Sapucahy wins: you decide where the data lives and what each agent can see
 | | |
 |---|---|
 | ![Board, dark theme](../screenshots/en/quadro-dark-1366.png) | ![Dependency graph](../screenshots/en/grafo-dark-1366.png) |
-| **Board** with mouse and touch dragging; from the keyboard, the status chip moves the card | **Graph** in layers (what comes first to what comes next), with impact mode |
+| **Board** with mouse and touch dragging; from the keyboard, the status chip moves the card | **Map** of dependencies; clicking a card lights up what comes before and after it |
 | ![Open card](../screenshots/en/ficha-light-1366.png) | ![Weekly review](../screenshots/en/revisao-light-1366.png) |
 | **Card** with checklist, Markdown notes, progress log and history | **Weekly review** guided in seven steps |
 | ![Natural-language capture](../screenshots/en/captura-light-1366.png) | <img src="../screenshots/en/hoje-dark-390.png" alt="Today on a phone, dark theme" width="260"> |
@@ -101,7 +101,7 @@ Switching languages leaves the database alone: statuses, screen names and block 
 
 **Progress log.** Every card and project has a timeline of Markdown updates. An agent with the `log` right can append updates without being able to change anything else and without approval. That is how an agent says "I did this, that is still missing" without touching the card.
 
-**Dependencies.** Cards link through "depends on", "produces" and "replaces". The graph uses a hierarchical layout (dagre) and impact mode highlights everything a blocked card holds up.
+**Dependencies.** Cards link through "depends on", "produces" and "replaces". Each card shows what it waits for and what it unblocks, and you link another card by typing its name. The layered graph (dagre) is in every project, every Space and the Map in the sidebar, which brings all Spaces together. Clicking a card highlights its whole chain and fades the rest. Completed cards stay hidden until you ask for them, and on a phone the layers run downward instead of to the right.
 
 **Recurrence.** Daily, weekly, monthly or yearly, with interval and end date. In "on completion" mode the next card is created when you finish the current one. In "calendar" mode the next dates appear as forecasts even while the previous card is open.
 
@@ -109,7 +109,7 @@ Switching languages leaves the database alone: statuses, screen names and block 
 
 **CSV import.** A wizard reads exports from Notion, Trello, Todoist or a spreadsheet (comma, semicolon or tab), suggests column and status mapping, shows a preview and imports in one transaction. One button undoes the whole import, keeping the cards you edited afterwards.
 
-**Keyboard.** `⌘K` opens the palette (search and commands), `C` captures, `?` lists shortcuts, `g h`/`g e`/`g r` go to Today, Inbox and Review, `j`/`k` move between rows, `x` completes, `1` to `7` change the status.
+**Keyboard.** `⌘K` opens the palette (search and commands), `C` captures, `?` lists shortcuts, `g h`/`g e`/`g r`/`g m` go to Today, Inbox, Review and Map, `j`/`k` move between rows, `x` completes, `1` to `7` change the status.
 
 **Look and feel.** Light and dark themes (automatic or fixed), Piazzolla for titles, short transitions that respect `prefers-reduced-motion`, a layout tested at 1366 and 390 px wide. The end-to-end test runs axe on the main screens in both themes.
 
@@ -219,8 +219,8 @@ DATA=data-demo npm start       # http://127.0.0.1:3111
 2. Install the CLI and the skill:
 
    ```sh
-   ops/package.sh                          # builds sapucahy-2.0.1.tgz
-   npm install -g ./sapucahy-2.0.1.tgz
+   ops/package.sh                          # builds sapucahy-2.1.0.tgz
+   npm install -g ./sapucahy-2.1.0.tgz
    sapucahy config set url https://planner.example.com
    sapucahy config set tokenFile ~/.config/sapucahy/my-agent.token
    sapucahy config set client "Claude Code"

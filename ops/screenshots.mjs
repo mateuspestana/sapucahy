@@ -129,9 +129,11 @@ async function shoot(lang) {
     await page.locator(".board .card").first().waitFor();
     await snap("quadro-dark-1366", true);
 
-    await tab("Grafo");
-    await page.locator(".react-flow__node").first().waitFor();
-    await snap("grafo-dark-1366");
+    await open("Mapa", L("Mapa"));
+    await page.locator(".react-flow__node").filter({ hasText: demo.api.title }).click();
+    await page.locator(".mapBar").waitFor();
+    await page.waitForTimeout(450);
+    await snap("grafo-dark-1366", true);
 
     await page.setViewportSize({ width: 390, height: 844 });
     await open("Hoje", L("Hoje"));

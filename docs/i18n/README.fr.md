@@ -66,7 +66,7 @@ Là où Sapucahy l'emporte : vous décidez où vivent les données et ce que cha
 | | |
 |---|---|
 | ![Tableau, thème sombre](../screenshots/fr/quadro-dark-1366.png) | ![Graphe des dépendances](../screenshots/fr/grafo-dark-1366.png) |
-| **Tableau** avec glisser-déposer à la souris ou au toucher ; au clavier, la puce de statut déplace la fiche | **Graphe** en couches (de ce qui précède à ce qui suit), avec mode impact |
+| **Tableau** avec glisser-déposer à la souris ou au toucher ; au clavier, la puce de statut déplace la fiche | **Carte** des dépendances ; un clic sur une fiche éclaire ce qui vient avant et après elle |
 | ![Fiche ouverte](../screenshots/fr/ficha-light-1366.png) | ![Revue hebdomadaire](../screenshots/fr/revisao-light-1366.png) |
 | **Fiche** avec checklist, notes en Markdown, avancées et historique | **Revue hebdomadaire** guidée en sept étapes |
 | ![Saisie en langage naturel](../screenshots/fr/captura-light-1366.png) | <img src="../screenshots/fr/hoje-dark-390.png" alt="Aujourd'hui sur mobile, thème sombre" width="260"> |
@@ -101,7 +101,7 @@ Changer de langue ne touche pas à la base : statuts, noms d'écrans et de blocs
 
 **Avancées.** Chaque fiche et chaque projet a une chronologie d'avancées en Markdown. Un agent disposant du droit `log` ajoute des avancées sans pouvoir modifier autre chose et sans approbation. C'est ainsi qu'un agent dit « j'ai fait ceci, il manque cela » sans toucher à la fiche.
 
-**Dépendances.** Les fiches se relient par « dépend de », « produit » et « remplace ». Le graphe utilise une disposition hiérarchique (dagre) et le mode impact met en évidence tout ce qu'une fiche bloquée retient.
+**Dépendances.** Les fiches se relient par « dépend de », « produit » et « remplace ». Chaque fiche montre ce qu'elle attend et ce qu'elle débloque, et l'on en relie une autre en tapant son nom. Le graphe en couches (dagre) existe dans chaque projet, dans chaque Space et dans la Carte de la barre latérale, qui réunit tous les Spaces. Un clic sur une fiche met en évidence toute sa chaîne et estompe le reste. Les fiches terminées restent masquées tant qu'on ne les demande pas, et sur mobile les couches descendent au lieu d'aller vers la droite.
 
 **Récurrence.** Quotidienne, hebdomadaire, mensuelle ou annuelle, avec intervalle et date de fin. En mode « à l'achèvement », la fiche suivante naît quand vous terminez l'actuelle. En mode « calendrier », les prochaines dates apparaissent comme prévisions même si la précédente reste ouverte.
 
@@ -109,7 +109,7 @@ Changer de langue ne touche pas à la base : statuts, noms d'écrans et de blocs
 
 **Import CSV.** Un assistant lit les exports de Notion, Trello, Todoist ou d'un tableur (virgule, point-virgule ou tabulation), propose la correspondance des colonnes et des statuts, montre un aperçu et importe tout en une transaction. Un bouton annule l'import entier en conservant les fiches modifiées entre-temps.
 
-**Clavier.** `⌘K` ouvre la palette (recherche et commandes), `C` saisit, `?` affiche les raccourcis, `g h`/`g e`/`g r` mènent à Aujourd'hui, Boîte de réception et Revue, `j`/`k` parcourent les lignes, `x` termine, `1` à `7` changent le statut.
+**Clavier.** `⌘K` ouvre la palette (recherche et commandes), `C` saisit, `?` affiche les raccourcis, `g h`/`g e`/`g r`/`g m` mènent à Aujourd'hui, Boîte de réception, Revue et Carte, `j`/`k` parcourent les lignes, `x` termine, `1` à `7` changent le statut.
 
 **Apparence.** Thèmes clair et sombre (automatique ou fixe), Piazzolla pour les titres, transitions courtes qui respectent `prefers-reduced-motion`, mise en page testée à 1366 et 390 px de large. Le test de bout en bout exécute axe sur les écrans principaux dans les deux thèmes.
 
@@ -219,8 +219,8 @@ DATA=data-demo npm start       # http://127.0.0.1:3111
 2. Installez la CLI et la skill :
 
    ```sh
-   ops/package.sh                          # produit sapucahy-2.0.1.tgz
-   npm install -g ./sapucahy-2.0.1.tgz
+   ops/package.sh                          # produit sapucahy-2.1.0.tgz
+   npm install -g ./sapucahy-2.1.0.tgz
    sapucahy config set url https://planner.exemple.fr
    sapucahy config set tokenFile ~/.config/sapucahy/mon-agent.token
    sapucahy config set client "Claude Code"

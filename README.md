@@ -71,7 +71,7 @@ Onde o Sapucahy vence: você controla onde os dados moram e o que cada agente po
 | | |
 |---|---|
 | ![Quadro no tema escuro](docs/screenshots/pt/quadro-dark-1366.png) | ![Grafo de dependências](docs/screenshots/pt/grafo-dark-1366.png) |
-| **Quadro** com arrastar por mouse ou toque; pelo teclado, o chip de status move a ficha | **Grafo** em camadas (do que vem antes para o que vem depois), com modo impacto |
+| **Quadro** com arrastar por mouse ou toque; pelo teclado, o chip de status move a ficha | **Mapa** de dependências; clicar numa ficha acende o que vem antes e o que vem depois dela |
 | ![Ficha aberta](docs/screenshots/pt/ficha-light-1366.png) | ![Revisão semanal](docs/screenshots/pt/revisao-light-1366.png) |
 | **Ficha** com checklist, notas em Markdown, avanços e histórico | **Revisão semanal** guiada em sete etapas |
 | ![Captura em linguagem natural](docs/screenshots/pt/captura-light-1366.png) | <img src="docs/screenshots/pt/hoje-dark-390.png" alt="Hoje no celular, tema escuro" width="260"> |
@@ -106,7 +106,7 @@ Trocar de língua não mexe no banco: status, nomes de telas e de blocos ficam g
 
 **Avanços.** Cada ficha e cada projeto têm uma linha do tempo de avanços em Markdown. Um agente com o direito `log` anexa avanços sem poder mudar mais nada e sem passar por aprovação. É a forma de um agente dizer "fiz isto, falta aquilo" sem tocar na ficha.
 
-**Dependências.** Fichas se ligam por "depende de", "gera" e "substitui". O grafo usa layout hierárquico (dagre) e o modo impacto destaca tudo o que uma ficha bloqueada segura.
+**Dependências.** Fichas se ligam por "depende de", "gera" e "substitui". A própria ficha mostra o que ela espera e o que ela libera, e você liga outra ficha digitando o nome dela. O grafo em camadas (dagre) aparece em cada projeto, em cada Space e no Mapa da barra lateral, que junta todos os Spaces. Clicar numa ficha destaca a cadeia inteira dela e esmaece o resto. Fichas concluídas ficam escondidas até você pedir, e no celular as camadas descem em vez de irem para a direita.
 
 **Recorrência.** Diária, semanal, mensal ou anual, com intervalo e data final. No modo "ao concluir", a próxima ficha nasce quando você conclui a atual. No modo "calendário", as próximas datas aparecem previstas mesmo com a anterior aberta.
 
@@ -114,7 +114,7 @@ Trocar de língua não mexe no banco: status, nomes de telas e de blocos ficam g
 
 **Importar CSV.** Assistente que lê exportações do Notion, Trello, Todoist ou de uma planilha (vírgula, ponto e vírgula ou tab), sugere o mapeamento das colunas e dos status, mostra uma prévia e importa tudo numa transação. Um botão desfaz a importação inteira, preservando as fichas que você editou depois.
 
-**Teclado.** `⌘K` abre a paleta (busca e comandos), `C` captura, `?` mostra os atalhos, `g h`/`g e`/`g r` vão para Hoje, Entrada e Revisão, `j`/`k` percorrem linhas, `x` conclui, `1` a `7` mudam o status.
+**Teclado.** `⌘K` abre a paleta (busca e comandos), `C` captura, `?` mostra os atalhos, `g h`/`g e`/`g r`/`g m` vão para Hoje, Entrada, Revisão e Mapa, `j`/`k` percorrem linhas, `x` conclui, `1` a `7` mudam o status.
 
 **Visual.** Modo claro e escuro (automático ou fixo), tipografia Piazzolla nos títulos, transições curtas que respeitam `prefers-reduced-motion`, layout testado em 1366 e 390 px de largura. O teste ponta a ponta roda o axe nas telas principais nos dois temas.
 
@@ -224,8 +224,8 @@ DATA=data-demo npm start       # http://127.0.0.1:3111
 2. Instale a CLI e a skill:
 
    ```sh
-   ops/package.sh                          # gera sapucahy-2.0.1.tgz
-   npm install -g ./sapucahy-2.0.1.tgz
+   ops/package.sh                          # gera sapucahy-2.1.0.tgz
+   npm install -g ./sapucahy-2.1.0.tgz
    sapucahy config set url https://planner.exemplo.com
    sapucahy config set tokenFile ~/.config/sapucahy/meu-agente.token
    sapucahy config set client "Claude Code"

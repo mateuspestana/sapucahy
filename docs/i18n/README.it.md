@@ -66,7 +66,7 @@ Dove vince Sapucahy: decidi tu dove stanno i dati e che cosa ogni agente può ve
 | | |
 |---|---|
 | ![Bacheca, tema scuro](../screenshots/it/quadro-dark-1366.png) | ![Grafo delle dipendenze](../screenshots/it/grafo-dark-1366.png) |
-| **Bacheca** con trascinamento via mouse o touch; da tastiera, il chip di stato sposta la scheda | **Grafo** a livelli (da ciò che viene prima a ciò che viene dopo), con modalità impatto |
+| **Bacheca** con trascinamento via mouse o touch; da tastiera, il chip di stato sposta la scheda | **Mappa** delle dipendenze; un clic su una scheda illumina ciò che viene prima e dopo |
 | ![Scheda aperta](../screenshots/it/ficha-light-1366.png) | ![Revisione settimanale](../screenshots/it/revisao-light-1366.png) |
 | **Scheda** con checklist, note in Markdown, avanzamenti e cronologia | **Revisione settimanale** guidata in sette passi |
 | ![Acquisizione in linguaggio naturale](../screenshots/it/captura-light-1366.png) | <img src="../screenshots/it/hoje-dark-390.png" alt="Oggi su smartphone, tema scuro" width="260"> |
@@ -101,7 +101,7 @@ Cambiare lingua non tocca il database: stati, nomi delle schermate e dei blocchi
 
 **Avanzamenti.** Ogni scheda e ogni progetto hanno una cronologia di avanzamenti in Markdown. Un agente con il diritto `log` aggiunge avanzamenti senza poter cambiare altro e senza approvazione. Così un agente dice "ho fatto questo, manca quello" senza toccare la scheda.
 
-**Dipendenze.** Le schede si collegano con "dipende da", "genera" e "sostituisce". Il grafo usa un layout gerarchico (dagre) e la modalità impatto evidenzia tutto ciò che una scheda bloccata trattiene.
+**Dipendenze.** Le schede si collegano con "dipende da", "genera" e "sostituisce". Ogni scheda mostra ciò che attende e ciò che sblocca, e per collegarne un'altra basta scriverne il nome. Il grafo a livelli (dagre) è disponibile in ogni progetto, in ogni Space e nella Mappa della barra laterale, che riunisce tutti gli Space. Un clic su una scheda evidenzia l'intera catena e attenua il resto. Le schede completate restano nascoste finché non le chiedi, e sul telefono i livelli scendono invece di andare verso destra.
 
 **Ricorrenza.** Giornaliera, settimanale, mensile o annuale, con intervallo e data di fine. In modalità "al completamento" la scheda successiva nasce quando concludi quella attuale. In modalità "calendario" le prossime date appaiono come previsioni anche con la precedente ancora aperta.
 
@@ -109,7 +109,7 @@ Cambiare lingua non tocca il database: stati, nomi delle schermate e dei blocchi
 
 **Importazione CSV.** Una procedura guidata legge esportazioni di Notion, Trello, Todoist o di un foglio di calcolo (virgola, punto e virgola o tabulazione), propone la mappatura di colonne e stati, mostra un'anteprima e importa tutto in un'unica transazione. Un pulsante annulla l'intera importazione, mantenendo le schede modificate nel frattempo.
 
-**Tastiera.** `⌘K` apre la palette (ricerca e comandi), `C` acquisisce, `?` mostra le scorciatoie, `g h`/`g e`/`g r` portano a Oggi, Posta in arrivo e Revisione, `j`/`k` scorrono le righe, `x` conclude, da `1` a `7` cambiano lo stato.
+**Tastiera.** `⌘K` apre la palette (ricerca e comandi), `C` acquisisce, `?` mostra le scorciatoie, `g h`/`g e`/`g r`/`g m` portano a Oggi, Posta in arrivo, Revisione e Mappa, `j`/`k` scorrono le righe, `x` conclude, da `1` a `7` cambiano lo stato.
 
 **Aspetto.** Tema chiaro e scuro (automatico o fisso), Piazzolla per i titoli, transizioni brevi che rispettano `prefers-reduced-motion`, layout provato a 1366 e 390 px di larghezza. Il test end-to-end esegue axe sulle schermate principali in entrambi i temi.
 
@@ -219,8 +219,8 @@ DATA=data-demo npm start       # http://127.0.0.1:3111
 2. Installa la CLI e la skill:
 
    ```sh
-   ops/package.sh                          # genera sapucahy-2.0.1.tgz
-   npm install -g ./sapucahy-2.0.1.tgz
+   ops/package.sh                          # genera sapucahy-2.1.0.tgz
+   npm install -g ./sapucahy-2.1.0.tgz
    sapucahy config set url https://planner.esempio.it
    sapucahy config set tokenFile ~/.config/sapucahy/mio-agente.token
    sapucahy config set client "Claude Code"

@@ -74,6 +74,7 @@ import { Updates } from "./updates";
 import { CaptureBox } from "./capturebox";
 import { Review } from "./review";
 import { Importer } from "./importer";
+import { Dependencies } from "./deps";
 import { Feeds } from "./feeds";
 import { Board } from "./board";
 import { Palette, ShortcutHelp, useShortcuts, type Command } from "./palette";
@@ -133,6 +134,7 @@ const screens = {
   Entrada: Inbox,
   "Na mão de quem?": Users,
   Revisão: ClipboardCheck,
+  Mapa: Network,
   "Visão geral": Layers,
   Sugestões: CheckCheck,
   Histórico: History,
@@ -268,6 +270,7 @@ function Planner() {
     [error, warn] = state(""),
     [busy, setBusy] = state(false),
     [deep, setDeep] = state(true),
+    [mapFocus, setMapFocus] = state(""),
     [cfg, config] = state<any>(defaultView),
     [closed, collapse] = state({}),
     [theme, setTheme] = state<Theme>(savedTheme());
@@ -282,7 +285,7 @@ function Planner() {
     root?.type === "collection"
       ? ["Tabela", "Quadro", "Calendário"]
       : root
-        ? blocks.filter((k) => k !== "Grafo" || root.type === "project")
+        ? blocks.filter((k) => k !== "Grafo" || ["project", "space"].includes(root.type))
         : Object.keys(icons).slice(0, 3);
 
   const mode = tab || modes[0];
@@ -445,6 +448,10 @@ function Planner() {
     pick,
     busy,
     tabTo,
+    showOnMap: (id) => {
+      setMapFocus(id);
+      pick("Mapa");
+    },
     show,
     day: today(),
   };
@@ -701,6 +708,12 @@ function Planner() {
             <Suggestions ctx={ctx} pending={pending} />
           ) : place === "Revisão" ? (
             projects.length > 0 && <Review ctx={ctx} />
+          ) : place === "Mapa" ? (
+            projects.length > 0 && (
+              <React.Suspense fallback={<div className="graph skeleton" aria-busy="true" aria-label={tr("Carregando grafo")} />}>
+                <Graph ctx={ctx} scope={of("task")} global focus={mapFocus} />
+              </React.Suspense>
+            )
           ) : (
             projects.length > 0 && <Daily ctx={ctx} page={place} />
           )}
@@ -841,6 +854,7 @@ function Daily({ ctx, page }) {
           <h2>{person}</h2>
           {open
             .filter((r) => (r.owner || tr("Sem responsável")) === person)
+            .sort(byDue)
             .map((r) => (
               <div key={r.id} className="line" data-row={r.id}>
                 <button className="grow" data-focus onClick={() => edit(r)}>
@@ -880,7 +894,7 @@ function Daily({ ctx, page }) {
         <Predicted ctx={ctx} rows={forecasts} day={d} />
         <List
           ctx={ctx}
-          items={open.filter((r) => r.due === d || r.follow === d)}
+          items={open.filter((r) => r.due === d || r.follow === d).sort(byDue)}
           empty={
             forecasts.some((f) => f.due === d)
               ? ""
@@ -933,9 +947,10 @@ function Daily({ ctx, page }) {
         <h2>{tr("Retomar")}</h2>
         <List
           ctx={ctx}
-          items={open
+          items={[...open]
             .sort((a, b) => b.updated.localeCompare(a.updated))
-            .slice(0, 6)}
+            .slice(0, 6)
+            .sort(byDue)}
         />
       </section>
       <section className="agenda">
@@ -946,7 +961,9 @@ function Daily({ ctx, page }) {
             label={tr("Agendar trabalho")}
             onClick={() =>
               open.length
-                ? add("block", { parent: open[0].id })
+                ? add("block", {
+                    parent: open.reduce((a, b) => (b.updated > a.updated ? b : a)).id,
+                  })
                 : add("capture")
             }
           />
@@ -959,7 +976,9 @@ function Daily({ ctx, page }) {
         <h2>{tr("Cobrar retorno")}</h2>
         <List
           ctx={ctx}
-          items={open.filter((r) => r.follow && r.follow <= day)}
+          items={open
+            .filter((r) => r.follow && r.follow <= day)
+            .sort((a, b) => a.follow.localeCompare(b.follow) || byDue(a, b))}
           empty={tr("Nenhuma cobrança para hoje.")}
         />
       </section>
@@ -1519,19 +1538,11 @@ function Editor({ ctx }) {
       </form>
       {task && id && (
         <>
-          <h3>{tr("Planejamento e vínculos")}</h3>
+          <h3>{tr("Agenda")}</h3>
           <div className="actions">
             <button onClick={() => edit({ type: "block", parent: id })}>
               <Clock3 />
               {tr("Agendar")}
-            </button>
-            <button
-              onClick={() =>
-                edit({ type: "link", parent: id, relation: "depende de" })
-              }
-            >
-              <Network />
-              {tr("Relacionar")}
             </button>
           </div>
           {of("block")
@@ -1541,13 +1552,7 @@ function Editor({ ctx }) {
                 {when(b.start)} — {when(b.end)}
               </button>
             ))}
-          {of("link")
-            .filter((l) => l.parent === id || l.target === id)
-            .map((l) => (
-              <button className="line" key={l.id} onClick={() => edit(l)}>
-                {by(l.parent).title} {tr(l.relation)} {by(l.target).title}
-              </button>
-            ))}
+          <Dependencies ctx={ctx} id={id} onMap={ctx.showOnMap} />
           <h3>{tr("Avanços")}</h3>
           <Updates ctx={ctx} parent={id} />
           <h3>{tr("Histórico")}</h3>
@@ -1660,12 +1665,10 @@ function Workspace({ ctx, mode }) {
     return <List ctx={ctx} items={items.filter((r) => isOpen(r)).sort(byDue)} />;
   if (mode === "Histórico") return <Timeline ctx={ctx} />;
   if (mode === "Grafo")
-    return root?.type === "project" ? (
+    return (
       <React.Suspense fallback={<div className="graph skeleton" aria-busy="true" aria-label={tr("Carregando grafo")} />}>
-        <Graph ctx={ctx} List={List} options={options} />
+        <Graph ctx={ctx} scope={items} />
       </React.Suspense>
-    ) : (
-      <p>{tr("Abra um projeto para explorar seu grafo.")}</p>
     );
   return (
     <>

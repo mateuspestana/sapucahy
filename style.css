@@ -1050,6 +1050,9 @@ td:first-child button {
 }
 
 /* ---------- graph: a technical map ---------- */
+.graphBox {
+  container-type: inline-size;
+}
 .graph {
   height: min(560px, 70vh);
   margin-top: 8px;
@@ -1094,7 +1097,7 @@ td:first-child button {
   fill: var(--muted);
 }
 .react-flow__edge.rel.hot path.react-flow__edge-path {
-  stroke: var(--st-blocked);
+  stroke: var(--ink);
   stroke-width: 2.2;
 }
 .react-flow__edge.rel.dim {
@@ -1136,14 +1139,225 @@ td:first-child button {
   background: color-mix(in srgb, var(--star) 14%, var(--surface));
 }
 .node.hit {
-  border-color: var(--st-blocked);
+  border-color: var(--st);
+  box-shadow: 0 0 0 1px var(--st);
 }
 .node.dim {
-  opacity: 0.35;
+  opacity: 0.3;
 }
-.impact {
+/* Ponta de uma ligação que sai do escopo (outro projeto ou Space). */
+.node.ext {
+  border-style: dashed;
+  background: var(--sunken);
+}
+.node .where {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 0.6875rem;
   font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* No mapa geral, a borda esquerda leva a cor do Space. */
+.node[style*="--space"] {
+  border-left: 4px solid var(--space);
+}
+.mapTools input:not([type]) {
+  min-width: min(280px, 100%);
+}
+.mapBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 8px;
+  padding: 8px 8px 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--sunken);
+}
+.mapBar strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.mapBar span {
+  color: var(--muted);
+  font-size: 0.875rem;
+  margin-right: auto;
+}
+
+/* ---------- dependências na ficha ---------- */
+.deps {
+  margin: 20px 0 8px;
+}
+.deps h3 {
+  margin: 0;
+}
+.chain {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+}
+.chain h4 {
+  margin: 0 0 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.chain .hint {
+  margin: 0;
+  font-size: 0.875rem;
+}
+/* A ficha aberta fica no meio, com setas para os dois lados. */
+.chain .self {
+  align-self: center;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 9rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-align: center;
+}
+.chain .self::before,
+.chain .self::after {
+  content: "→";
+  color: var(--line-strong);
+}
+.chain .self span {
+  padding: 6px 10px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
   color: var(--text);
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.depChip {
+  display: flex;
+  align-items: stretch;
+  margin-bottom: 6px;
+  border: 1px solid color-mix(in srgb, var(--st) 40%, var(--line));
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--st) 6%, var(--surface));
+}
+.depChip.done {
+  opacity: 0.7;
+}
+.depChip > button:first-child {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 6px 4px 6px 10px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.875rem;
+  line-height: 1.3;
+}
+.depChip > button:first-child > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.depChip .dot {
+  transform: translateY(-1px);
+}
+.depChip em {
+  font-style: normal;
+  font-weight: 500;
+  color: var(--muted);
+}
+.depChip small {
+  display: block;
+  font-weight: 500;
+  color: var(--muted);
+}
+.depChip .unlink {
+  min-height: 0;
+  padding: 0 8px;
+  color: var(--muted);
+  border-radius: 0 8px 8px 0;
+}
+.depChip .unlink:hover {
+  color: var(--danger);
+  background: var(--danger-bg);
+}
+.depChip .unlink svg {
+  width: 14px;
+  height: 14px;
+}
+.linker {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+.combo {
+  position: relative;
+}
+.combo input {
+  width: 100%;
+}
+.combo ul {
+  position: absolute;
+  z-index: 5;
+  inset: calc(100% + 4px) 0 auto;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 10px 28px var(--shadow);
+}
+.combo li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+.combo li[aria-selected="true"] {
+  background: var(--hover);
+  outline: 1.5px solid var(--focus);
+}
+.combo li small {
+  display: block;
+  font-weight: 500;
+  color: var(--muted);
+}
+.combo .hint {
+  margin: 6px 0 0;
+  font-size: 0.875rem;
+}
+@media (max-width: 560px) {
+  .chain {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .chain .self {
+    max-width: none;
+    justify-content: center;
+  }
+  .chain .self::before,
+  .chain .self::after {
+    content: "↓";
+  }
+  .linker {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* ---------- history and proposals ---------- */

@@ -6,7 +6,7 @@ const INDIRECT = [
   // statuses.json
   ...JSON.parse(readFileSync("statuses.json", "utf8")),
   // screens / places
-  "Hoje", "Próximos dias", "Entrada", "Na mão de quem?", "Revisão", "Visão geral", "Sugestões", "Histórico", "Agentes",
+  "Hoje", "Próximos dias", "Entrada", "Na mão de quem?", "Revisão", "Mapa", "Visão geral", "Sugestões", "Histórico", "Agentes",
   // blocks and templates
   "Tabela", "Quadro", "Calendário", "Grafo", "Resumo", "Próximos passos", "Software", "Pesquisa", "Orientações",
   // field types and relations
@@ -30,7 +30,7 @@ const INDIRECT = [
   // keyboard shortcut descriptions (palette.tsx SHORTCUTS)
   "Abrir a paleta de comandos", "Próxima / anterior ficha da lista", "Abrir a ficha em foco", "Concluir a ficha em foco",
   "Mudar o status da ficha em foco", "Alternar prioridade de hoje", "Ir para Hoje", "Ir para Entrada", "Ir para Próximos dias",
-  "Ir para Revisão semanal", "Ir para Sugestões", "Mostrar esta ajuda",
+  "Ir para Revisão semanal", "Ir para Mapa", "Ir para Sugestões", "Mostrar esta ajuda",
   // server error messages (lib.tsx translates body.error)
   "A mudança separaria fichas de suas coleções", "Aguarde um minuto", "Ative a repetição em uma ficha aberta.", "Ciclo na hierarquia",
   "Coleção fixa", "Coleção incompatível", "Confira nomes e opções", "Confira o horário final", "Defina o primeiro prazo para repetir.",

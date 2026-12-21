@@ -173,7 +173,7 @@ export async function seedDemo(post, lang = "pt") {
   const beta = await task({ parent: orion.id, collection: backlog.id, title: t.beta, due: shift(day, 21), next: t.betaNext });
   await task({ parent: orion.id, collection: backlog.id, title: t.onboarding, status: "Em revisão", owner: "Ana", next: t.onboardingNext, extra: { [t.area]: "Front", [t.revisado]: false } });
   await task({ parent: orion.id, collection: backlog.id, title: t.monitor, status: "Concluído", owner: "Bruno", extra: { [t.area]: "Back", [t.revisado]: true } });
-  await task({ parent: atlas.id, title: t.post, status: "Em andamento", next: t.postNext, due: shift(day, 1), priority: day });
+  const anuncio = await task({ parent: atlas.id, title: t.post, status: "Em andamento", next: t.postNext, due: shift(day, 1), priority: day });
   await task({ parent: atlas.id, title: t.fotos, due: shift(day, -2), owner: "Carla" });
   await task({ parent: atlas.id, title: t.newsletter, inbox: true });
   await task({ parent: dissertacao.id, collection: leituras.id, title: t.capitulo, status: "Em andamento", next: t.capituloNext, due: shift(day, 2), extra: { [t.autor]: t.autora, [t.ano]: 2021 } });
@@ -187,6 +187,8 @@ export async function seedDemo(post, lang = "pt") {
   await make("link", { parent: beta.id, target: checkout.id, relation: "depende de" });
   await make("link", { parent: beta.id, target: pix.id, relation: "depende de" });
   await make("link", { parent: modelar.id, target: api.id, relation: "gera" });
+  // Uma ligação entre projetos, para o mapa do Space e o geral.
+  await make("link", { parent: anuncio.id, target: beta.id, relation: "depende de" });
 
   const at = (h) => new Date(Date.parse(day + "T" + h + ":00-03:00")).toISOString();
   await make("block", { parent: modelar.id, start: at("09:00"), end: at("11:00") });

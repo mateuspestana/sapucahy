@@ -66,7 +66,7 @@ Ubi Sapucahy praestat: tu decernis ubi data habitent et quid quisque agens vider
 | | |
 |---|---|
 | ![Tabula, specie obscura](../screenshots/la/quadro-dark-1366.png) | ![Graphum nexuum](../screenshots/la/grafo-dark-1366.png) |
-| **Tabula** cum tractu per murem vel tactum; per claviaturam, nota status schedam movet | **Graphum** per gradus (ab eo quod prius est ad id quod sequitur), cum modo effectus |
+| **Tabula** cum tractu per murem vel tactum; per claviaturam, nota status schedam movet | **Tabula** nexuum; scheda pressa, quae ante et post eam veniunt illuminantur |
 | ![Scheda aperta](../screenshots/la/ficha-light-1366.png) | ![Recognitio hebdomadalis](../screenshots/la/revisao-light-1366.png) |
 | **Scheda** cum indice rerum, notis Markdown, progressibus et historia | **Recognitio hebdomadalis** septem gradibus ducta |
 | ![Captura sermone naturali](../screenshots/la/captura-light-1366.png) | <img src="../screenshots/la/hoje-dark-390.png" alt="Hodie in telephono, specie obscura" width="260"> |
@@ -101,7 +101,7 @@ Mutata lingua, datorum repositorium non tangitur: status, nomina paginarum et pa
 
 **Progressus.** Quaeque scheda et quodque inceptum lineam temporis progressuum Markdown habet. Agens iure `log` praeditus progressus addit, nihil aliud mutare potens, nec probatione eget. Sic agens dicit "hoc feci, illud restat" schedam non tangens.
 
-**Nexus.** Schedae nexibus "pendet ex", "gignit" et "substituit" iunguntur. Graphum dispositione hierarchica (dagre) utitur, et modus effectus omnia quae scheda impedita retinet illuminat.
+**Nexus.** Schedae nexibus "pendet ex", "gignit" et "substituit" iunguntur. Quaeque scheda ostendit quid exspectet et quid liberet, et aliam schedam nomine scripto coniungis. Graphum per gradus (dagre) in quoque incepto, in quoque Spatio et in Tabula laterali adest, quae omnia Spatia colligit. Scheda pressa totam eius catenam illuminat et cetera obscurat. Schedae perfectae celantur donec eas petas, et in telephono gradus deorsum, non dextrorsum, procedunt.
 
 **Iteratio.** Cotidiana, hebdomadalis, menstrua vel annua, cum intervallo et die finali. In modo "post perfectionem" scheda sequens nascitur cum praesentem perficis. In modo "kalendarii" dies sequentes ut praevisi apparent, etiam priore adhuc aperta.
 
@@ -109,7 +109,7 @@ Mutata lingua, datorum repositorium non tangitur: status, nomina paginarum et pa
 
 **Importatio CSV.** Dux exportationes ex Notion, Trello, Todoist vel tabula calculatoria legit (virgula, punctum cum virgula vel tabulatio), congruentiam columnarum et statuum proponit, praespectum ostendit et omnia una transactione importat. Unum pulsabulum totam importationem rescindit, schedas postea a te mutatas servans.
 
-**Claviatura.** `⌘K` palettam aperit (quaestio et iussa), `C` capit, `?` compendia ostendit, `g h`/`g e`/`g r` ad Hodie, Receptaculum et Recognitionem ducunt, `j`/`k` per lineas movent, `x` perficit, `1` ad `7` statum mutant.
+**Claviatura.** `⌘K` palettam aperit (quaestio et iussa), `C` capit, `?` compendia ostendit, `g h`/`g e`/`g r`/`g m` ad Hodie, Receptaculum, Recognitionem et Tabulam ducunt, `j`/`k` per lineas movent, `x` perficit, `1` ad `7` statum mutant.
 
 **Species.** Species clara et obscura (sua sponte vel fixa), litterae Piazzolla in titulis, transitus breves qui `prefers-reduced-motion` observant, dispositio in latitudine 1366 et 390 punctorum probata. Probatio ab initio ad finem axe in paginis praecipuis utraque specie exercet.
 
@@ -219,8 +219,8 @@ DATA=data-demo npm start       # http://127.0.0.1:3111
 2. CLI et skill institue:
 
    ```sh
-   ops/package.sh                          # sapucahy-2.0.1.tgz gignit
-   npm install -g ./sapucahy-2.0.1.tgz
+   ops/package.sh                          # sapucahy-2.1.0.tgz gignit
+   npm install -g ./sapucahy-2.1.0.tgz
    sapucahy config set url https://planner.example.com
    sapucahy config set tokenFile ~/.config/sapucahy/agens-meus.token
    sapucahy config set client "Claude Code"
