@@ -219,8 +219,8 @@ DATA=data-demo npm start       # http://127.0.0.1:3111
 2. 安装 CLI 和 skill：
 
    ```sh
-   ops/package.sh                          # 生成 sapucahy-2.1.1.tgz
-   npm install -g ./sapucahy-2.1.1.tgz
+   ops/package.sh                          # 生成 sapucahy-2.1.2.tgz
+   npm install -g ./sapucahy-2.1.2.tgz
    sapucahy config set url https://planner.example.com
    sapucahy config set tokenFile ~/.config/sapucahy/my-agent.token
    sapucahy config set client "Claude Code"
@@ -252,6 +252,7 @@ sapucahy capture "文本"            自然语言录入（--raw 关闭解析）
 sapucahy capture "文本" --lang zh   用另一种语言识别日期（或 config set lang）
 sapucahy log ID "文本"             记录进展
 sapucahy done ID                   提议完成（--direct 直接应用）
+sapucahy archive ID                提议归档（从列表中隐藏；可在历史中撤销）
 sapucahy tasks list --status "Bloqueado"
 sapucahy create task --project ID --data '{"title":"..."}'
 sapucahy update ID --record-version 3 --next "..."

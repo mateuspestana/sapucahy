@@ -33,6 +33,7 @@ Sem opções, listagens saem em tabela legível. `--json` devolve JSON compacto 
 | `capture "TEXTO" [--project ID] [--lang CÓDIGO] [--raw]` | captura em linguagem natural |
 | `log ID "TEXTO"` | avanço em Markdown numa ficha ou projeto |
 | `done ID` | propõe (ou aplica com `--direct`) o status Concluído |
+| `archive ID` | propõe (ou aplica com `--direct`) o arquivamento; os blocos de horário da ficha vão junto |
 | `create TIPO --data JSON` | task, project, collection, link, block ou update |
 | `update ID --record-version N [campos]` | altera; sem `--direct` vira proposta |
 | `propose update ID ...` | sempre sugestão, mesmo com `write` |

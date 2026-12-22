@@ -215,11 +215,13 @@ export function prepare(map, user, input, op) {
       (r) =>
         !r.archived &&
         r.type !== "update" &&
+        // Time blocks belong to their task and are archived with it (see apply).
+        !(r.type === "block" && r.parent === id) &&
         (r.parent === id || r.collection === id || r.target === id),
     )
   )
     fail(409, "Há registros vinculados. Remova os vínculos antes de arquivar.");
-  if (parent?.archived) fail(422, "O destino foi arquivado");
+  if (parent?.archived && !x.archived) fail(422, "O destino foi arquivado");
   if (type === "link" && map.get(x.target)?.archived)
     fail(422, "O destino foi arquivado");
   if (type === "task") {
@@ -340,6 +342,30 @@ export function apply(
       );
     }
   }
+  let cascaded;
+  if (x.archived && old && !old.archived) {
+    const blocks = [...map.values()].filter(
+      (r) => r.type === "block" && r.parent === x.id && !r.archived,
+    );
+    for (const b of blocks)
+      apply(
+        store,
+        map,
+        user,
+        {
+          type: "block",
+          id: b.id,
+          version: b.version,
+          data: { archived: true },
+        },
+        approval,
+        { op, quiet: true },
+      );
+    if (blocks.length) {
+      cascaded = blocks.map((b) => b.id);
+      refs.push(...cascaded);
+    }
+  }
   let generated;
   if (next) {
     generated = apply(
@@ -364,6 +390,7 @@ export function apply(
     refs,
     fields,
     generated,
+    cascaded,
     before: old,
     after: x,
     approval,

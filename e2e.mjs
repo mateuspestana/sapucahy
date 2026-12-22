@@ -78,6 +78,16 @@ try {
     JSON.parse((await run(installed + "/.bin/sapucahy", [...args, "--json"], { env })).stdout);
   assert.ok((await cli("context", "--project", "Orion")).tasks.length >= 5);
   await cli("log", modelar.id, "Horários recorrentes resolvidos com **regra semanal**.");
+  // Archiving a commitment via CLI is a proposal; approving it takes the time block along.
+  const consulta = await post("changes", { type: "task", data: { title: "Consulta de exemplo", parent: orion.id, status: "A fazer", due: day } });
+  const slot = await post("changes", {
+    type: "block",
+    data: { parent: consulta.id, start: day + "T18:00:00Z", end: day + "T19:00:00Z" },
+  });
+  const proposal = await cli("archive", consulta.id);
+  await post("decision/" + proposal.id, { approve: true });
+  const after = Object.fromEntries((await get("records")).map((r) => [r.id, r]));
+  assert.ok(after[consulta.id].archived && after[slot.id].archived, "archive não levou o bloco");
   console.log("CLI e skill OK");
 
   await page.reload();

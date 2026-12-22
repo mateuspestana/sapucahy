@@ -275,6 +275,14 @@ const commands = {
       return api("log", { parent: target.id, text });
     },
   },
+  archive: {
+    usage: "archive ID [--direct] [--key UUID]",
+    help: "Propõe (ou aplica com --direct) o arquivamento de uma ficha, projeto ou registro: some das listas e do calendário, sem apagar o histórico. Os blocos de horário da ficha vão junto; vínculos de dependência impedem (409). O dono pode desfazer no histórico.",
+    async run() {
+      const r = await resolve(sub);
+      return write({ id: r.id, type: r.type, version: Number(v.recordVersion) || r.version, data: { archived: true } });
+    },
+  },
   done: {
     usage: "done ID [--direct] [--key UUID]",
     help: "Propõe (ou aplica com --direct) o status Concluído, usando a versão lida.",

@@ -219,8 +219,8 @@ DATA=data-demo npm start       # http://127.0.0.1:3111
 2. CLI et skill institue:
 
    ```sh
-   ops/package.sh                          # sapucahy-2.1.1.tgz gignit
-   npm install -g ./sapucahy-2.1.1.tgz
+   ops/package.sh                          # sapucahy-2.1.2.tgz gignit
+   npm install -g ./sapucahy-2.1.2.tgz
    sapucahy config set url https://planner.example.com
    sapucahy config set tokenFile ~/.config/sapucahy/agens-meus.token
    sapucahy config set client "Claude Code"
@@ -252,6 +252,7 @@ sapucahy capture "TEXTUS"          captura sermone naturali (--raw interpretatio
 sapucahy capture "TEXTUS" --lang la dies alia lingua (vel config set lang)
 sapucahy log ID "TEXTUS"           progressum notare
 sapucahy done ID                   perfectionem proponere (--direct adhibet)
+sapucahy archive ID                in archivum mittere proponere (ex indicibus abit; in historia revocatur)
 sapucahy tasks list --status "Bloqueado"
 sapucahy create task --project ID --data '{"title":"..."}'
 sapucahy update ID --record-version 3 --next "..."

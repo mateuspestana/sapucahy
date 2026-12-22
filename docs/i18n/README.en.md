@@ -219,8 +219,8 @@ DATA=data-demo npm start       # http://127.0.0.1:3111
 2. Install the CLI and the skill:
 
    ```sh
-   ops/package.sh                          # builds sapucahy-2.1.1.tgz
-   npm install -g ./sapucahy-2.1.1.tgz
+   ops/package.sh                          # builds sapucahy-2.1.2.tgz
+   npm install -g ./sapucahy-2.1.2.tgz
    sapucahy config set url https://planner.example.com
    sapucahy config set tokenFile ~/.config/sapucahy/my-agent.token
    sapucahy config set client "Claude Code"
@@ -252,6 +252,7 @@ sapucahy capture "TEXT"            natural-language capture (--raw disables pars
 sapucahy capture "TEXT" --lang en   dates in another language (or config set lang)
 sapucahy log ID "TEXT"             record a progress update
 sapucahy done ID                   propose completion (--direct applies)
+sapucahy archive ID                propose archiving (hidden from lists; undo in history)
 sapucahy tasks list --status "Bloqueado"
 sapucahy create task --project ID --data '{"title":"..."}'
 sapucahy update ID --record-version 3 --next "..."

@@ -159,3 +159,65 @@ test("fluxo completo e permissões", async () => {
   expect(s.one("PRAGMA integrity_check").integrity_check).toBe("ok");
   s.db.close();
 });
+test("arquivar ficha leva os blocos junto e o desfazer restaura", async () => {
+  const code = token(),
+    { app, s } = create(mkdtempSync(join(tmpdir(), "planner-")), code);
+  let cookie = "";
+  async function req(url, b = null, status = 200) {
+    const res = await app.request("/api/v1/" + url, {
+      method: b ? "POST" : "GET",
+      headers: {
+        "Content-Type": "application/json",
+        Origin: "http://127.0.0.1:3111",
+        Cookie: cookie,
+      },
+      body: b ? JSON.stringify(b) : undefined,
+    });
+    const body = await res.json();
+    expect(res.status, url + " " + JSON.stringify(body).slice(0, 200)).toBe(
+      status,
+    );
+    if (res.headers.has("set-cookie"))
+      cookie = res.headers.get("set-cookie").split(";")[0];
+    return body;
+  }
+  await req("login", { code, password: token() });
+  const make = (type, data) => req("changes", { type, data });
+  const space = await make("space", { title: "Casa", color: "#336699" });
+  const task = await make("task", {
+    title: "Consulta",
+    parent: space.id,
+    status: "A fazer",
+    due: "2026-12-29",
+  });
+  const block = await make("block", {
+    parent: task.id,
+    start: "2026-12-29T18:00:00Z",
+    end: "2026-12-29T19:00:00Z",
+  });
+  const other = await make("task", {
+    title: "Depois",
+    parent: space.id,
+    status: "A fazer",
+  });
+  const link = await make("link", {
+    parent: other.id,
+    target: task.id,
+    relation: "depende de",
+  });
+  const archive = (x) => ({
+    id: x.id,
+    type: x.type,
+    version: s.records().get(x.id).version,
+    data: { archived: true },
+  });
+  await req("changes", archive(task), 409);
+  await req("changes", archive(link));
+  expect((await req("changes", archive(task))).archived).toBe(true);
+  expect(s.records().get(block.id).archived).toBe(true);
+  const event = (await req("history"))[0];
+  expect(event.cascaded).toEqual([block.id]);
+  expect((await req("undo/" + event.seq, {})).archived).toBeUndefined();
+  expect(s.records().get(task.id).archived).toBeUndefined();
+  expect(s.records().get(block.id).archived).toBeUndefined();
+});

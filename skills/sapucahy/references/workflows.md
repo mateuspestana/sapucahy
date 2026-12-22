@@ -11,6 +11,7 @@ Substitua os nomes em maiúsculas por valores reais e use --json. Gere uma chave
 - Crie subprojeto com `sapucahy create project --project PAI --data '{"title":"Coleta","template":"Pesquisa"}' --key UUID`.
 - Relacione com `sapucahy create link --data '{"parent":"A","target":"B","relation":"depende de"}' --key UUID`. A depende de B. Outras relações possíveis são gera e substitui.
 - Agende com `sapucahy create block --data '{"parent":"FICHA","start":"2027-03-01T13:00:00Z","end":"2027-03-01T14:00:00Z"}' --key UUID`. Preserve o prazo.
+- Remova (apagar, desmarcar compromisso, excluir) com `sapucahy archive FICHA --key UUID`, só a pedido explícito. O Sapucahy não apaga: arquivar tira a ficha das listas e do calendário, leva junto os blocos de horário dela e preserva o histórico; o dono desfaz no navegador. Se vier 409 por vínculos, arquive antes o link de dependência (`sapucahy archive LINK`) ou pergunte. Para um compromisso que só mudou de data, altere o prazo e o bloco em vez de arquivar.
 - Confira `sapucahy proposals list`. Depois da aprovação consulte `history --since SEQ` e releia a ficha.
 - Na revisão semanal, rode `sapucahy review --json` e apresente cada etapa (Entrada, projetos sem próxima ação, fichas paradas, cobranças, prazos, bloqueios). Proponha próximas ações; não arquive nada sem pedido explícito.
 

@@ -15,6 +15,7 @@ O Sapucahy é um planner auto-hospedado. Você trabalha nele como um agente com 
    - registrar o que foi feito → `sapucahy log ID "texto"` (direito `log`; não altera a ficha, não pede aprovação);
    - mudar dados → proposta (padrão; direito `suggest`);
    - aplicar direto → `--direct`, só com direito `write` **e** autorização explícita do usuário para essa operação.
+   - remover → `sapucahy archive ID` (não existe exclusão definitiva; arquivar é reversível e leva junto os blocos de horário da ficha).
    Reutilize a mesma `--key` e o mesmo corpo ao repetir uma tentativa incerta. Não reenvie automaticamente após 409.
 6. **Confira o retorno.** Diferencie "proposta enviada" de "mudança aplicada". Informe IDs e pendências. Ao encerrar um trabalho, registre um avanço com um próximo passo específico e verificável. Não conclua uma ficha só porque o checklist está completo ou a conversa acabou.
 

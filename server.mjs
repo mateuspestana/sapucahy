@@ -627,7 +627,21 @@ export function create(dir, setup, options) {
       if (e.before)
         for (const k of Object.keys(prior))
           if (!(k in e.before)) data[k] = undefined;
-      return apply(s, current, u, { id, type, version, data }, { undo: e.seq });
+      const restored = apply(s, current, u, { id, type, version, data }, { undo: e.seq });
+      // Blocks archived together with their task come back after it.
+      for (const b of e.cascaded || []) {
+        const block = current.get(b);
+        if (block?.archived)
+          apply(
+            s,
+            current,
+            u,
+            { type: "block", id: b, version: block.version, data: { archived: undefined } },
+            { undo: e.seq },
+            { quiet: true },
+          );
+      }
+      return restored;
     }),
   );
   get(
